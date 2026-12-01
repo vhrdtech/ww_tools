@@ -37,6 +37,7 @@ fn help_lists_every_command_in_order() {
         "usb-loopback",
         "api",
         "introspect",
+        "call",
         "explain",
         "observe",
         "stream",

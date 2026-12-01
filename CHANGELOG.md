@@ -6,6 +6,7 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+- `ww`: wire_weaver, ww_stdlib and logring current; brings `ww call` and the STM32 flash `--follow` fix (TOOL-41, TOOL-29).
 - Take wire_weaver 7909726: `ww api save` keeps a preliminary snapshot on w0 and the checker is lenient there (EVO-41).
 - Recorders lay streams out by wire_weaver's `#[track]`: `ww_tape_bundle::stream_layout`, `ww_tap_decoder::TapLayouts` (API-71).
 - Take wire_weaver 3b59cb59: mount slots (SRV-76), model format 0.7.0; `ww_tape_bundle` names paths through a slot.
