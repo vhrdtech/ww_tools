@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- The wheel embeds the API snapshots of the lock and the standard library with `ww_api::snapshot_set!`, read in rustc (EVO-90).
+
 ### Breaking
 
 - Repository: the wheel lives in [vhrdtech/ww_tools](https://github.com/vhrdtech/ww_tools) with its history; `just wheel` there builds it.

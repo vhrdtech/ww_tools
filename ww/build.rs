@@ -1,5 +1,4 @@
-//! `ww --version`: version, git SHA (`-dirty` with uncommitted changes) and commit time, `unknown` without git;
-//! and the API snapshots `ww` embeds (`ww_snapshots::build`).
+//! `ww --version`: version, git SHA (`-dirty` with uncommitted changes) and commit time, `unknown` without git.
 
 use std::process::Command;
 
@@ -28,9 +27,4 @@ fn main() {
         _ => format!("{version} (unknown)"),
     };
     println!("cargo:rustc-env=WW_VERSION={long}");
-    // the API snapshots of every crate in the lock and of the whole standard library, so a device built with them is
-    // understood offline (EVO-80)
-    println!("cargo:rerun-if-changed=../Cargo.lock");
-    ww_snapshot_set::write("stdlib_set.rs")
-        .unwrap_or_else(|e| panic!("embedding API snapshots: {e:#}"));
 }

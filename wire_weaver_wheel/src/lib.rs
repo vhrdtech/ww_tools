@@ -4,9 +4,10 @@
 
 use pyo3::prelude::*;
 
-/// The API snapshots of every crate in the build's lock and of the whole standard library: a device built
-/// with them is understood with nothing on disk and no network (EVO-80).
-static STDLIB: ww_snapshots::Set = include!(concat!(env!("OUT_DIR"), "/stdlib_set.rs"));
+/// The API snapshots of every crate in the build's lock and of every crate beside the locked `ww_std_cli`, the whole
+/// standard library, read in rustc: a device built with them is understood with nothing on disk and no network
+/// (EVO-80, EVO-90).
+static STDLIB: ww_snapshots::Set = ww_api::snapshot_set!(siblings_of = "ww_std_cli");
 
 #[pymodule]
 #[pyo3(name = "_wire_weaver")]

@@ -31,7 +31,7 @@ support, what is being worked on and what is planned, for humans and AI agents a
   tools. A forward (`dfu flash` to `chunky flash`) runs a registered command in process with the device flags typed
   before and after it, and completes with it. This repository is its own workspace above all of them: every crate
   comes by git and `Cargo.lock` holds one copy of each (`ww/tests/it/lock.rs`). Both embed the API snapshots of the
-  lock's crates and of every crate of the locked ww_stdlib checkout (`ww_snapshot_set`), so `ww api fetch ww_adc
+  lock's crates and of every crate of the locked ww_stdlib checkout (`ww_api::snapshot_set!`), so `ww api fetch ww_adc
   0.3.0` answers `embedded in ww` offline. `wire_weaver.logring` in the wheel. Tests: the binary's command list and
   its help, `ww logring` on an image, `ww dfu flash` help and completion with no plugin on PATH, the embedded
   snapshots, pytest with WireWeaver's fixtures from the locked checkout, the release wheel imported from a fresh venv.

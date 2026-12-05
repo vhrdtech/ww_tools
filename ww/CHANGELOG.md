@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- `ww` embeds the API snapshots of the lock and the standard library with `ww_api::snapshot_set!`, read in rustc (EVO-90).
+
 ### Breaking
 
 - `ww monitor`, `ww stats`, `ww capture` and `ww explain FILE` are gone with wire_weaver's tap recorder (TOOL-14).

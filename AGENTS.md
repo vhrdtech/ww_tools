@@ -26,7 +26,6 @@ here with `cargo update -p NAME`.
 | `ww/tests/it/` | the integration tests, one binary: command list, help, logring and chunky with no plugin, hub, RTT, plugin probe, embedded snapshots, lock |
 | `wire_weaver_wheel/` | the wheel: `src/lib.rs` (the `_wire_weaver` module), `python/wire_weaver/` (the package), `tests/` (pytest), `pyproject.toml` |
 | `wire_weaver_wheel/tests/wire_weaver_checkout.py` | finds the locked wire_weaver checkout: the Python tests read its fixtures and build its simulated devices |
-| `ww_snapshot_set/` | build dependency: the API snapshots of the lock's crates and of every crate in the locked ww_stdlib checkout |
 | `ww_tap_decoder/` | link tap capture decoder: frames, messages and API calls from `ww_tape` blocks, link stats, the tap's track naming; end-to-end tests over simulated USB (`src/e2e_tests.rs`) on a capture writer of its tests (`src/test_tape.rs`) |
 | `ww_tape_bundle/` | name paths and track keys of `ww_tape` tracks from an API bundle |
 | `tests/tap_api/` | the decoder's test device API: calls, a long reply, a global trait stand-in, a quantity by reference |

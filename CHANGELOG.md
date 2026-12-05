@@ -6,6 +6,7 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+- Take wire_weaver 0d03d24 and logring's lock move: `ww` and the wheel embed snapshots with `snapshot_set!`; `ww_snapshot_set` is gone (EVO-90).
 - Recorders lay a `#[track(state)]` stream out as a state track: `StreamKind::State`, `TapLayouts::is_state` (API-74).
 - `ww`: wire_weaver, ww_stdlib and logring current; brings `ww call` and the STM32 flash `--follow` fix (TOOL-41, TOOL-29).
 - Take wire_weaver 7909726: `ww api save` keeps a preliminary snapshot on w0 and the checker is lenient there (EVO-41).

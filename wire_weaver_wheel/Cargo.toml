@@ -21,10 +21,8 @@ rtt = ["wire_weaver_py/rtt"]
 logring_py.workspace = true
 pyo3.workspace = true
 wire_weaver_py.workspace = true
+ww_api.workspace = true
 ww_snapshots.workspace = true
-
-[build-dependencies]
-ww_snapshot_set.workspace = true
 
 [lints]
 workspace = true
