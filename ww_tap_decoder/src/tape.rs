@@ -232,7 +232,7 @@ impl TapLayouts {
                 let layout =
                     stream_layout_at(bundle, level, &[stream]).map_err(TapLayoutError::Layout)?;
                 match layout.kind {
-                    StreamKind::Events(_) => Ok(layout),
+                    StreamKind::Events(_) | StreamKind::State { .. } => Ok(layout),
                     StreamKind::Series { .. } => Err(TapLayoutError::Series {
                         stream: ids::stream_name(stream).expect("one of ids' streams"),
                     }),
@@ -253,23 +253,32 @@ impl TapLayouts {
             .expect("stream is one of ids' streams")
     }
 
-    /// The events track kind of `stream` ([ids]).
+    /// The events track kind of `stream` ([ids]); a state stream's are instants.
     ///
     /// # Panics
     ///
     /// When `stream` is not one of [ids]' streams.
     pub fn events(&self, stream: u32) -> ww_tape::EventsDef {
-        match self.stream(stream).kind {
-            StreamKind::Events(def) => def,
-            StreamKind::Series { .. } => unreachable!("from_bundle admits only events"),
-        }
+        self.stream(stream)
+            .kind
+            .events()
+            .expect("from_bundle admits only events and state")
+    }
+
+    /// Whether `stream` ([ids]) is a state stream (`#[track(state)]`), kept as a state track.
+    ///
+    /// # Panics
+    ///
+    /// When `stream` is not one of [ids]' streams.
+    pub fn is_state(&self, stream: u32) -> bool {
+        matches!(self.stream(stream).kind, StreamKind::State { .. })
     }
 }
 
 /// Define in `defs` the tracks of a link with the dimensions of `identity`, on the tap clock `clock` (from
 /// [define_clocks]): one track per stream of [LinkTap](ww_tap::LinkTap), its number at the stream's id ([ids]),
-/// laid out as `layouts` says. The session track is a state track. Fails when the link's identity has a dimension
-/// a stream's `#[track(dims(..))]` doesn't name.
+/// laid out as `layouts` says. The session track and each state stream are state tracks. Fails when the link's
+/// identity has a dimension a stream's `#[track(dims(..))]` doesn't name.
 ///
 /// # Panics
 ///
@@ -304,7 +313,7 @@ pub fn define_link_tracks(
                 item: None,
             },
             label: &label,
-            repeat: if stream == ids::SESSION {
+            repeat: if stream == ids::SESSION || layouts.is_state(stream) {
                 TrackRepeat::STATE
             } else {
                 TrackRepeat::Stream

@@ -22,7 +22,8 @@ fn kind(b: &ApiBundleOwned, path: &[u32]) -> StreamKind {
     stream_layout(b, path).unwrap().kind
 }
 
-/// Each layout maps to its ww_tape track kind: points and spans to events, a series to its channels.
+/// Each layout maps to its ww_tape track kind: points and spans to events, a state to state instants, a series to its
+/// channels.
 #[test]
 fn layouts_map_to_track_kinds() {
     let b = bundle("tests/track_api", "Track");
@@ -41,6 +42,10 @@ fn layouts_map_to_track_kinds() {
             ends: Ends::Spans,
             flags: true
         })
+    );
+    assert_eq!(
+        kind(&b, &[id(r, "mode")]),
+        StreamKind::State { flags: false }
     );
     assert_eq!(
         kind(&b, &[id(r, "levels")]),
@@ -62,6 +67,21 @@ fn layouts_map_to_track_kinds() {
 }
 
 /// A writer gives only the dimensions a stream declares.
+/// A state's items are instants, as a tape keeps a state track; a series has no events.
+#[test]
+fn a_state_is_kept_as_instants() {
+    let b = bundle("tests/track_api", "Track");
+    let mode = stream_layout(&b, &[id(&b.root, "mode")]).unwrap();
+    assert_eq!(mode.kind.events(), Some(EventsDef::INSTANTS));
+    mode.check_dimensions(["input"]).unwrap();
+    assert!(
+        mode.check_dimensions(["producer"]).is_err(),
+        "only input declared"
+    );
+    let levels = stream_layout(&b, &[id(&b.root, "levels")]).unwrap();
+    assert_eq!(levels.kind.events(), None);
+}
+
 #[test]
 fn only_declared_dimensions() {
     let b = bundle("tests/track_api", "Track");

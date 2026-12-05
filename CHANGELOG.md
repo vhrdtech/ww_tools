@@ -6,6 +6,7 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+- Recorders lay a `#[track(state)]` stream out as a state track: `StreamKind::State`, `TapLayouts::is_state` (API-74).
 - `ww`: wire_weaver, ww_stdlib and logring current; brings `ww call` and the STM32 flash `--follow` fix (TOOL-41, TOOL-29).
 - Take wire_weaver 7909726: `ww api save` keeps a preliminary snapshot on w0 and the checker is lenient there (EVO-41).
 - Recorders lay streams out by wire_weaver's `#[track]`: `ww_tape_bundle::stream_layout`, `ww_tap_decoder::TapLayouts` (API-71).

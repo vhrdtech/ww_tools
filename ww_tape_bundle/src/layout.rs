@@ -62,9 +62,29 @@ impl core::error::Error for LayoutError {
 pub enum StreamKind {
     /// An events track (`points`, `spans`).
     Events(EventsDef),
+    /// A state track (`state`, API-74): items at instants, each the stream's state until the next, which a tape keeps
+    /// as [TrackRepeat::State](ww_tape::TrackRepeat::State) over instants; the writer gives the `StatePolicy`.
+    State {
+        /// Items carry a `u32` flags word, as an events track's do.
+        flags: bool,
+    },
     /// A series of `channels` numbers per sample (`series`): the writer gives the period and scale of its
     /// `SeriesDef`.
     Series { channels: u32 },
+}
+
+impl StreamKind {
+    /// The events of an events or state track: a state's are instants; none for a series.
+    pub fn events(self) -> Option<EventsDef> {
+        match self {
+            StreamKind::Events(def) => Some(def),
+            StreamKind::State { flags } => Some(EventsDef {
+                ends: Ends::Instants,
+                flags,
+            }),
+            StreamKind::Series { .. } => None,
+        }
+    }
 }
 
 /// How a recorder lays a stream out: its `#[track]` as the bundle has it, and the track kind it maps to.
@@ -106,6 +126,7 @@ impl StreamLayout {
         let kind = match track.layout {
             TrackLayout::Points => events(Ends::Instants),
             TrackLayout::Spans => events(Ends::Spans),
+            TrackLayout::State => StreamKind::State { flags: track.flags },
             TrackLayout::Series => match bundle.series_shape(ty) {
                 Ok(SeriesShape::Channels(channels)) => StreamKind::Series { channels },
                 Ok(SeriesShape::Unresolved) => return Err(LayoutError::SeriesUnresolved { name }),
