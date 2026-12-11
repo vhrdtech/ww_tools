@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `RemoteError.common` holds a typed detail as a value of the device's detail type, and the message prints its doc line (CLT-93); `tests/test_detail.py` runs it against wire_weaver's `common_detail` device.
 - The wheel embeds the API snapshots of the lock and the standard library with `ww_api::snapshot_set!`, read in rustc (EVO-90).
 
 ### Breaking

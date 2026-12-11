@@ -289,12 +289,12 @@ impl Decoder {
         self
     }
 
-    /// Look bundles up in the local cache (the resolver's cache root, `~/.wire_weaver` by default), where a client
-    /// keeps what devices sent. Nothing is looked up for a resolver without a cache.
+    /// Look bundles up where a client keeps what devices sent: the resolver's cache (`~/.wire_weaver` by default),
+    /// its embedded sets and the crates it knows.
     pub fn with_local_cache(self) -> Self {
         let resolver = self.resolver;
         self.with_lookup(Box::new(move |hash| {
-            wire_weaver_client::load_by_hash(resolver.cache_root()?, hash)
+            wire_weaver_client::load_by_hash(resolver, hash)
         }))
     }
 

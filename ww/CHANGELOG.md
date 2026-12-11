@@ -4,6 +4,7 @@
 
 ### Changed
 
+- A common error with a typed detail prints the detail's doc line (`In use by the LEDs`), from wire_weaver 8b68a56 (STD-138, CLT-93).
 - `ww` embeds the API snapshots of the lock and the standard library with `ww_api::snapshot_set!`, read in rustc (EVO-90).
 
 ### Breaking

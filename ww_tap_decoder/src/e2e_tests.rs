@@ -133,10 +133,11 @@ mod device {
 
     impl WireWeaverAsyncApiBackend for Server {
         type Medium = ();
+        type Lock = wire_weaver::CriticalSectionRawMutex;
 
         async fn process_bytes<'a>(
             &mut self,
-            out: &mut EventWriter<'_, impl MessageSink>,
+            out: &mut EventQueue<'_, Self::Lock>,
             medium: (),
             data: &[u8],
             scratch: &'a mut [u8],
