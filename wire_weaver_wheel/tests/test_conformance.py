@@ -44,7 +44,7 @@ def expected(case):
 
 
 def plain(value):
-    """A decoded value in the corpus form: bytes and tuples as lists, a `ww.Quantity` as the struct it is on the wire
+    """A decoded value in the corpus form: bytes and tuples as lists, a typed detail's bytes in hex, a `ww.Quantity` as the struct it is on the wire
     (prefix and the stored number; a `Fixed` only the stored number; a `Coded` its code; a `Point` (CLT-65) its one
     field, `coord`, the `Fixed` it wraps)."""
     if isinstance(value, ww.Quantity):
@@ -64,7 +64,8 @@ def plain(value):
     if isinstance(value, (bytes, bytearray, tuple, list)):
         return [plain(v) for v in value]
     if isinstance(value, dict):
-        return {k: plain(v) for k, v in value.items()}
+        # the bytes of a typed detail as the protocol carries it (SW-89) are hex in the corpus
+        return {k: v.hex() if k == "Typed" and isinstance(v, bytes) else plain(v) for k, v in value.items()}
     return value
 
 

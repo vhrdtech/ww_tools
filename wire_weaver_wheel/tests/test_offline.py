@@ -490,7 +490,7 @@ def test_mars_climate_orbiter():
     q = api.impulse_q.decode(api.impulse_q.encode(2))
     assert (str(q), q.unit) == ("2 lbf·s", "Times<PoundForce, Second>")
     si = q.convert("Times<Newton, Second>")
-    assert str(si) == "8896443230521 p(N·s)"
+    assert str(si) == "8896443230521 pN·s"
     assert abs(float(si) - 8.896443230521) < 1e-12
     assert str(si.convert(q)) == "2 lbf·s"
     with pytest.raises(ValueError, match="dimension"):
