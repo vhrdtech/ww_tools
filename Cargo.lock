@@ -1033,7 +1033,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c54e03a951783e8b327515db3f2a2fd0e3bed362a96b066f341ce66ed49b4ead"
 dependencies = [
  "data-encoding",
- "syn 3.0.10",
+ "syn 1.0.109",
 ]
 
 [[package]]
@@ -1172,7 +1172,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -1490,7 +1490,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -1741,7 +1741,7 @@ dependencies = [
 [[package]]
 name = "global_fixture_api"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/wire_weaver#c8970681170960e45bdc2ea98e4f0966320409d2"
+source = "git+https://github.com/vhrdtech/wire_weaver#d66be01ba7c0aa196c712126f6b7b1fddf9901d7"
 dependencies = [
  "ww_api",
 ]
@@ -1964,7 +1964,7 @@ version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "82cb6a9f675da968c63b6208c641b9dca58fc0133ae53375736b1767b0cab8bd"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -2065,7 +2065,7 @@ dependencies = [
 [[package]]
 name = "keyed_api"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/wire_weaver#c8970681170960e45bdc2ea98e4f0966320409d2"
+source = "git+https://github.com/vhrdtech/wire_weaver#d66be01ba7c0aa196c712126f6b7b1fddf9901d7"
 dependencies = [
  "ww_api",
  "ww_keyed",
@@ -2468,7 +2468,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -3375,7 +3375,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -3977,7 +3977,7 @@ dependencies = [
 [[package]]
 name = "tests_common"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/wire_weaver#c8970681170960e45bdc2ea98e4f0966320409d2"
+source = "git+https://github.com/vhrdtech/wire_weaver#d66be01ba7c0aa196c712126f6b7b1fddf9901d7"
 dependencies = [
  "tokio",
  "wire_weaver",
@@ -4946,7 +4946,7 @@ dependencies = [
 [[package]]
 name = "wire_weaver_py"
 version = "0.7.0"
-source = "git+https://github.com/vhrdtech/wire_weaver#c8970681170960e45bdc2ea98e4f0966320409d2"
+source = "git+https://github.com/vhrdtech/wire_weaver#d66be01ba7c0aa196c712126f6b7b1fddf9901d7"
 dependencies = [
  "exact_units",
  "pyo3",
