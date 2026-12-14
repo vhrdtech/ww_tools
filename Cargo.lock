@@ -3611,7 +3611,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 [[package]]
 name = "shrink_wrap"
 version = "0.2.0"
-source = "git+https://github.com/romixlab/shrink_wrap#4a949270a49a49c1fd7ec735a24cd595b044a1f6"
+source = "git+https://github.com/romixlab/shrink_wrap#dec8063b5f6c9182f9852fb69578e2e30d0b23e5"
 dependencies = [
  "either",
  "pastey",
@@ -3622,7 +3622,7 @@ dependencies = [
 [[package]]
 name = "shrink_wrap_derive"
 version = "0.2.0"
-source = "git+https://github.com/romixlab/shrink_wrap#4a949270a49a49c1fd7ec735a24cd595b044a1f6"
+source = "git+https://github.com/romixlab/shrink_wrap#dec8063b5f6c9182f9852fb69578e2e30d0b23e5"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -5086,7 +5086,7 @@ dependencies = [
 [[package]]
 name = "ww_crc"
 version = "0.5.0"
-source = "git+https://github.com/vhrdtech/ww_base#1878b841ec693e97fc8c769a542a92896ad7bcd2"
+source = "git+https://github.com/vhrdtech/ww_base#d9ba1fecdb462c6e5ba9bdd2c0767f41313653cf"
 dependencies = [
  "crc",
 ]
@@ -5094,7 +5094,7 @@ dependencies = [
 [[package]]
 name = "ww_date_time"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_base#1878b841ec693e97fc8c769a542a92896ad7bcd2"
+source = "git+https://github.com/vhrdtech/ww_base#d9ba1fecdb462c6e5ba9bdd2c0767f41313653cf"
 dependencies = [
  "exact_units",
  "shrink_wrap",
@@ -5134,7 +5134,7 @@ dependencies = [
 [[package]]
 name = "ww_error"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_base#1878b841ec693e97fc8c769a542a92896ad7bcd2"
+source = "git+https://github.com/vhrdtech/ww_base#d9ba1fecdb462c6e5ba9bdd2c0767f41313653cf"
 dependencies = [
  "shrink_wrap",
  "ww_si",
@@ -5163,7 +5163,7 @@ dependencies = [
 [[package]]
 name = "ww_global"
 version = "0.2.0"
-source = "git+https://github.com/vhrdtech/ww_base#1878b841ec693e97fc8c769a542a92896ad7bcd2"
+source = "git+https://github.com/vhrdtech/ww_base#d9ba1fecdb462c6e5ba9bdd2c0767f41313653cf"
 dependencies = [
  "convert_case 0.11.0",
  "serde_json",
@@ -5236,7 +5236,7 @@ dependencies = [
 [[package]]
 name = "ww_keyed"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_base#1878b841ec693e97fc8c769a542a92896ad7bcd2"
+source = "git+https://github.com/vhrdtech/ww_base#d9ba1fecdb462c6e5ba9bdd2c0767f41313653cf"
 dependencies = [
  "shrink_wrap",
 ]
@@ -5288,7 +5288,7 @@ dependencies = [
 [[package]]
 name = "ww_numeric"
 version = "0.3.0"
-source = "git+https://github.com/vhrdtech/ww_base#1878b841ec693e97fc8c769a542a92896ad7bcd2"
+source = "git+https://github.com/vhrdtech/ww_base#d9ba1fecdb462c6e5ba9bdd2c0767f41313653cf"
 dependencies = [
  "serde",
  "shrink_wrap",
@@ -5423,7 +5423,7 @@ dependencies = [
 [[package]]
 name = "ww_si"
 version = "0.5.0"
-source = "git+https://github.com/vhrdtech/ww_base#1878b841ec693e97fc8c769a542a92896ad7bcd2"
+source = "git+https://github.com/vhrdtech/ww_base#d9ba1fecdb462c6e5ba9bdd2c0767f41313653cf"
 dependencies = [
  "exact_units",
  "shrink_wrap",
@@ -5533,8 +5533,8 @@ dependencies = [
 
 [[package]]
 name = "ww_tape"
-version = "0.30.0"
-source = "git+https://github.com/vhrdtech/ww_tape#957ba5af9db2def9a30a26da0adf1008d0805730"
+version = "0.4.0"
+source = "git+https://github.com/vhrdtech/ww_tape#a4cc788883d362f8e1da409852a53e832363a098"
 dependencies = [
  "blake3",
  "exact_units",
@@ -5542,7 +5542,6 @@ dependencies = [
  "shrink_wrap",
  "ww_tape_codecs",
  "ww_version",
- "zerocopy",
 ]
 
 [[package]]
@@ -5556,8 +5555,8 @@ dependencies = [
 
 [[package]]
 name = "ww_tape_codecs"
-version = "0.30.0"
-source = "git+https://github.com/vhrdtech/ww_tape#957ba5af9db2def9a30a26da0adf1008d0805730"
+version = "0.4.0"
+source = "git+https://github.com/vhrdtech/ww_tape#a4cc788883d362f8e1da409852a53e832363a098"
 dependencies = [
  "crc",
  "lz4_flex",
@@ -5601,7 +5600,7 @@ dependencies = [
 [[package]]
 name = "ww_version"
 version = "0.2.0"
-source = "git+https://github.com/vhrdtech/ww_base#1878b841ec693e97fc8c769a542a92896ad7bcd2"
+source = "git+https://github.com/vhrdtech/ww_base#d9ba1fecdb462c6e5ba9bdd2c0767f41313653cf"
 dependencies = [
  "hex",
  "semver",

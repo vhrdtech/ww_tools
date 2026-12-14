@@ -6,7 +6,7 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
-- `ww_tape` is a plain git dependency (no version), taken at 0.30.0; `ww_tape_bundle` builds from git.
+- `ww_tape` is a plain git dependency (no version), so `ww_tape_bundle` resolves against any ww_tape in a consumer's lock.
 - `ww dfu rp flash`: embassy RP2350 ELFs, boot-ROM-written devices, and a retried PICOBOOT open (picoboot_host 0.1.3).
 - Take wire_weaver c897068 (8b68a56 and the detail test device), ww_base and ww_stdlib current: `ww` and Python print typed common-error details (STD-138, CLT-93).
 - Take wire_weaver 0d03d24 and logring's lock move: `ww` and the wheel embed snapshots with `snapshot_set!`; `ww_snapshot_set` is gone (EVO-90).

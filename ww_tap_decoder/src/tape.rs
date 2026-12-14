@@ -311,7 +311,6 @@ pub fn define_link_tracks(
                 path: RefVec::Slice { slice: &path },
                 keys: RefVec::Slice { slice: &[] },
                 item: None,
-                wire: None,
             },
             label: &label,
             repeat: if stream == ids::SESSION || layouts.is_state(stream) {
@@ -323,7 +322,6 @@ pub fn define_link_tracks(
             // zeros: the owner of the piece; the link's tracks belong to the capture itself
             owner: [0; 32],
             relations: RefVec::Slice { slice: &[] },
-            defined_twice: false,
         })
         .expect("a link's track definition is valid and its clock held")
     }))
