@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- `define_link_tracks` sets `wire` and `defined_twice` of ww_tape 0.30's `Items` and `TrackSpec`.
+
 ### Features
 
 - `with_local_cache` looks up bundles through the resolver (`wire_weaver_client::load_by_hash`), embedded sets included.
