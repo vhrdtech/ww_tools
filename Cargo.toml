@@ -63,7 +63,7 @@ ww_self = { version = "0.3.0", git = "https://github.com/vhrdtech/wire_weaver" }
 ww_si = { version = "0.5.0", git = "https://github.com/vhrdtech/ww_base", default-features = false }
 ww_snapshots = { version = "0.9.0", git = "https://github.com/vhrdtech/wire_weaver" }
 # ww_stdlib: the standard library's device commands
-ww_std_cli = { version = "0.9.0", git = "https://github.com/vhrdtech/ww_stdlib" }
+ww_std_cli = { version = "0.10.0", git = "https://github.com/vhrdtech/ww_stdlib" }
 ww_stream = { version = "0.9.0", git = "https://github.com/vhrdtech/wire_weaver" }
 ww_tap = { version = "0.1.0", git = "https://github.com/vhrdtech/wire_weaver", default-features = false }
 # ww_tape: the tape block format the decoder reads
