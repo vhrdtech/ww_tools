@@ -15,7 +15,7 @@ API_CRATE = wire_weaver_checkout.root() / "tests" / "dynamic_api"
 
 # `everything()` from tests/dynamic serialized by the code #[derive_shrink_wrap] generates
 EVERYTHING_HEX = (
-    "ce4aaab2abefbeefbeaddefefffffffffffffffbd4fe90eefeff01000000000000800000c03f00000000000002c068656c6c6f"
+    "ce4aaab29ee1abefbeefbeaddefefffffffffffffffbd4fe90eefeff01000000000000800000c03f00000000000002c068656c6c6f"
     "01020301000200ffff07a086010080036e6f74650400400010050020010272656374049003000a0009d01093141635"
 )
 
@@ -25,6 +25,7 @@ EVERYTHING = dict(
     signed=-7,
     nib=0xA,
     v=1234,
+    letter="\u03b1",
     a=0xAB,
     b=0xBEEF,
     c=0xDEAD_BEEF,
@@ -55,8 +56,8 @@ def api():
 
 def test_tree(api):
     assert sorted(dir(api)) == [
-        "add", "channel", "check", "check_listed", "echo", "everything", "flagged", "no_args", "speed", "sub_byte",
-        "tuples",
+        "add", "channel", "check", "check_listed", "echo", "everything", "flagged", "letter", "next_char", "no_args", "other_modes",
+        "speed", "sub_byte", "tuples",
     ]
     assert "add(a: u32, b: i16) -> i64" in repr(api)
     assert api.add.signature == "add(a: u32, b: i16) -> i64"
