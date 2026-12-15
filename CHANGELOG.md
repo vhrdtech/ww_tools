@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+- Take ww_stdlib 0.10.0 with picoboot_host 0.2.0: `ww dfu rp flash` writes RP2350 A/B partitions (STD-143).
+
 ## [0.6.0] - 2026-12-15
 
 - Take wire_weaver 0.9.1 with ww_stdlib 0.9, logring and chunky_mcu_updater on it: `ww` and the wheel read model format 0.14.0 (API-81).
