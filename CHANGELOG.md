@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+- Take wire_weaver 0.9.1 with ww_stdlib 0.9, logring and chunky_mcu_updater on it: `ww` and the wheel read model format 0.14.0 (API-81).
+
 ## [0.5.3] - 2026-12-14
 
 - `ww_tape` is a plain git dependency (no version), so `ww_tape_bundle` resolves against any ww_tape in a consumer's lock.
