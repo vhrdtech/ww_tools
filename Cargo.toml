@@ -37,12 +37,12 @@ toml = { version = "1", default-features = false, features = ["parse"] }
 # The crates below live in their own repositories, taken by git without a rev: Cargo.lock pins each commit
 # (`cargo update -p NAME` moves it).
 # logring and chunky_mcu_updater: their `ww logring`, `ww chunky` commands and logring's Python module
-chunky_ww_cli = { git = "https://github.com/romixlab/chunky_mcu_updater", branch = "s/15dec2026-ww-on-09" }
+chunky_ww_cli = { git = "https://github.com/romixlab/chunky_mcu_updater" }
 # wire_weaver's test fixtures: the decoder's test device and its stand-in global trait, keyed paths
 global_fixture_api = { version = "0.1.0", git = "https://github.com/vhrdtech/wire_weaver", default-features = false }
 keyed_api = { version = "0.1.0", git = "https://github.com/vhrdtech/wire_weaver" }
-logring_py = { git = "https://github.com/vhrdtech/logring", branch = "s/15dec2026-ww-on-09" }
-logring_ww_cli = { git = "https://github.com/vhrdtech/logring", branch = "s/15dec2026-ww-on-09" }
+logring_py = { git = "https://github.com/vhrdtech/logring" }
+logring_ww_cli = { git = "https://github.com/vhrdtech/logring" }
 tests_common = { version = "0.1.0", git = "https://github.com/vhrdtech/wire_weaver" }
 # wire_weaver: the generic commands, the Python module library, the snapshot embedding, and the client, link and
 # tap crates the tap decoder reads
@@ -63,7 +63,7 @@ ww_self = { version = "0.3.0", git = "https://github.com/vhrdtech/wire_weaver" }
 ww_si = { version = "0.5.0", git = "https://github.com/vhrdtech/ww_base", default-features = false }
 ww_snapshots = { version = "0.9.0", git = "https://github.com/vhrdtech/wire_weaver" }
 # ww_stdlib: the standard library's device commands
-ww_std_cli = { version = "0.9.0", git = "https://github.com/vhrdtech/ww_stdlib", branch = "s/15dec2026-ww-on-09" }
+ww_std_cli = { version = "0.9.0", git = "https://github.com/vhrdtech/ww_stdlib" }
 ww_stream = { version = "0.9.0", git = "https://github.com/vhrdtech/wire_weaver" }
 ww_tap = { version = "0.1.0", git = "https://github.com/vhrdtech/wire_weaver", default-features = false }
 # ww_tape: the tape block format the decoder reads

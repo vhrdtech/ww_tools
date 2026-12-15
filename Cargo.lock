@@ -475,8 +475,8 @@ dependencies = [
 
 [[package]]
 name = "chunky"
-version = "0.11.12"
-source = "git+https://github.com/romixlab/chunky_mcu_updater?branch=s%2F15dec2026-ww-on-09#0ef644cf74fc3b2288f0063e764535ed21ad1160"
+version = "0.11.13"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#875607e47c17ec71611df94465b3bd86212550bf"
 dependencies = [
  "chunky_format",
  "ed25519-dalek",
@@ -486,16 +486,16 @@ dependencies = [
 
 [[package]]
 name = "chunky_format"
-version = "0.11.12"
-source = "git+https://github.com/romixlab/chunky_mcu_updater?branch=s%2F15dec2026-ww-on-09#0ef644cf74fc3b2288f0063e764535ed21ad1160"
+version = "0.11.13"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#875607e47c17ec71611df94465b3bd86212550bf"
 dependencies = [
  "shrink_wrap",
 ]
 
 [[package]]
 name = "chunky_server"
-version = "0.11.12"
-source = "git+https://github.com/romixlab/chunky_mcu_updater?branch=s%2F15dec2026-ww-on-09#0ef644cf74fc3b2288f0063e764535ed21ad1160"
+version = "0.11.13"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#875607e47c17ec71611df94465b3bd86212550bf"
 dependencies = [
  "chunky",
  "chunky_format",
@@ -507,8 +507,8 @@ dependencies = [
 
 [[package]]
 name = "chunky_ww"
-version = "0.11.12"
-source = "git+https://github.com/romixlab/chunky_mcu_updater?branch=s%2F15dec2026-ww-on-09#0ef644cf74fc3b2288f0063e764535ed21ad1160"
+version = "0.11.13"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#875607e47c17ec71611df94465b3bd86212550bf"
 dependencies = [
  "chunky",
  "embedded-storage",
@@ -519,8 +519,8 @@ dependencies = [
 
 [[package]]
 name = "chunky_ww_cli"
-version = "0.11.12"
-source = "git+https://github.com/romixlab/chunky_mcu_updater?branch=s%2F15dec2026-ww-on-09#0ef644cf74fc3b2288f0063e764535ed21ad1160"
+version = "0.11.13"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#875607e47c17ec71611df94465b3bd86212550bf"
 dependencies = [
  "anyhow",
  "chunky_ww_host",
@@ -536,8 +536,8 @@ dependencies = [
 
 [[package]]
 name = "chunky_ww_host"
-version = "0.11.12"
-source = "git+https://github.com/romixlab/chunky_mcu_updater?branch=s%2F15dec2026-ww-on-09#0ef644cf74fc3b2288f0063e764535ed21ad1160"
+version = "0.11.13"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#875607e47c17ec71611df94465b3bd86212550bf"
 dependencies = [
  "chunky",
  "chunky_server",
@@ -1016,7 +1016,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c54e03a951783e8b327515db3f2a2fd0e3bed362a96b066f341ce66ed49b4ead"
 dependencies = [
  "data-encoding",
- "syn 1.0.109",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1155,7 +1155,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1473,7 +1473,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1487,8 +1487,8 @@ dependencies = [
 
 [[package]]
 name = "exact_units"
-version = "0.1.1"
-source = "git+https://github.com/romixlab/exact_units#cf60c926ebec7c6c5358a04e8da05a19546667f5"
+version = "0.1.2"
+source = "git+https://github.com/romixlab/exact_units#a0ffe7d9c6bfa93f895b0938c6b99d7adf987720"
 dependencies = [
  "libm",
  "serde",
@@ -1947,7 +1947,7 @@ version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "82cb6a9f675da968c63b6208c641b9dca58fc0133ae53375736b1767b0cab8bd"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2135,8 +2135,8 @@ dependencies = [
 
 [[package]]
 name = "logring"
-version = "0.1.0"
-source = "git+https://github.com/vhrdtech/logring?branch=s%2F15dec2026-ww-on-09#f175fcc1dd23f8386719b4c737d49904b47edfc1"
+version = "0.1.1"
+source = "git+https://github.com/vhrdtech/logring#a4715cc57d3cfd723116fca1a81c05a293510b89"
 dependencies = [
  "crc",
  "embassy-sync",
@@ -2149,8 +2149,8 @@ dependencies = [
 
 [[package]]
 name = "logring_cli"
-version = "0.1.0"
-source = "git+https://github.com/vhrdtech/logring?branch=s%2F15dec2026-ww-on-09#f175fcc1dd23f8386719b4c737d49904b47edfc1"
+version = "0.1.1"
+source = "git+https://github.com/vhrdtech/logring#a4715cc57d3cfd723116fca1a81c05a293510b89"
 dependencies = [
  "anyhow",
  "clap",
@@ -2169,8 +2169,8 @@ dependencies = [
 
 [[package]]
 name = "logring_export"
-version = "0.1.0"
-source = "git+https://github.com/vhrdtech/logring?branch=s%2F15dec2026-ww-on-09#f175fcc1dd23f8386719b4c737d49904b47edfc1"
+version = "0.1.1"
+source = "git+https://github.com/vhrdtech/logring#a4715cc57d3cfd723116fca1a81c05a293510b89"
 dependencies = [
  "anyhow",
  "csv",
@@ -2190,8 +2190,8 @@ dependencies = [
 
 [[package]]
 name = "logring_py"
-version = "0.1.0"
-source = "git+https://github.com/vhrdtech/logring?branch=s%2F15dec2026-ww-on-09#f175fcc1dd23f8386719b4c737d49904b47edfc1"
+version = "0.1.1"
+source = "git+https://github.com/vhrdtech/logring#a4715cc57d3cfd723116fca1a81c05a293510b89"
 dependencies = [
  "logring",
  "logring_export",
@@ -2203,8 +2203,8 @@ dependencies = [
 
 [[package]]
 name = "logring_ww_cli"
-version = "0.1.0"
-source = "git+https://github.com/vhrdtech/logring?branch=s%2F15dec2026-ww-on-09#f175fcc1dd23f8386719b4c737d49904b47edfc1"
+version = "0.1.1"
+source = "git+https://github.com/vhrdtech/logring#a4715cc57d3cfd723116fca1a81c05a293510b89"
 dependencies = [
  "anyhow",
  "clap",
@@ -2451,7 +2451,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3358,7 +3358,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5001,7 +5001,7 @@ dependencies = [
 [[package]]
 name = "ww_board_info"
 version = "0.3.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
  "ww_date_time",
@@ -5011,7 +5011,7 @@ dependencies = [
 [[package]]
 name = "ww_boot_rom"
 version = "0.9.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "picoboot_host",
  "stm32_dfu_host",
@@ -5047,7 +5047,7 @@ dependencies = [
 [[package]]
 name = "ww_counters"
 version = "0.2.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
  "ww_error",
@@ -5096,7 +5096,7 @@ dependencies = [
 [[package]]
 name = "ww_dfu"
 version = "0.2.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
  "ww_si",
@@ -5114,7 +5114,7 @@ dependencies = [
 [[package]]
 name = "ww_firmware_info"
 version = "0.2.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
  "ww_date_time",
@@ -5144,7 +5144,7 @@ dependencies = [
 [[package]]
 name = "ww_gpio"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
  "ww_si",
@@ -5189,7 +5189,7 @@ dependencies = [
 [[package]]
 name = "ww_indication"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
  "ww_si",
@@ -5198,7 +5198,7 @@ dependencies = [
 [[package]]
 name = "ww_interned"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
  "ww_si",
@@ -5243,7 +5243,7 @@ dependencies = [
 [[package]]
 name = "ww_log"
 version = "0.2.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
  "ww_si",
@@ -5269,7 +5269,7 @@ dependencies = [
 [[package]]
 name = "ww_pin_diag"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
  "ww_gpio",
@@ -5280,7 +5280,7 @@ dependencies = [
 [[package]]
 name = "ww_pin_probe"
 version = "0.9.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "anyhow",
  "cnt_core",
@@ -5327,7 +5327,7 @@ dependencies = [
 [[package]]
 name = "ww_report"
 version = "0.9.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "addr2line",
  "anyhow",
@@ -5355,7 +5355,7 @@ dependencies = [
 [[package]]
 name = "ww_rework_guard"
 version = "0.9.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "embedded-storage-async",
  "ww_board_info",
@@ -5438,7 +5438,7 @@ dependencies = [
 [[package]]
 name = "ww_std_cli"
 version = "0.9.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "anyhow",
  "clap",
@@ -5567,7 +5567,7 @@ dependencies = [
 [[package]]
 name = "ww_uid"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
 ]
@@ -5575,7 +5575,7 @@ dependencies = [
 [[package]]
 name = "ww_user_info"
 version = "0.2.0"
-source = "git+https://github.com/vhrdtech/ww_stdlib?branch=s%2F15dec2026-ww-on-09#86c3640d9223729746ba05633f7590a1c4180a21"
+source = "git+https://github.com/vhrdtech/ww_stdlib#86c3640d9223729746ba05633f7590a1c4180a21"
 dependencies = [
  "ww_api",
  "ww_si",
