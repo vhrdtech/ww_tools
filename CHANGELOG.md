@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-15
+
 - Take ww_stdlib 0.10.0 with picoboot_host 0.2.0: `ww dfu rp flash` writes RP2350 A/B partitions (STD-143).
 
 ## [0.6.0] - 2026-12-15
