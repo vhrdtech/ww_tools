@@ -102,11 +102,10 @@ fn list_goes_through_the_hub() {
     let mut hub = serve(&dir);
     let list = ww(&dir, &["list"]);
     assert!(list.status.success());
-    // with a hub the table has the hub's STATE column, `--direct` keeps the old one
+    // the STATE column shows only while a device is not free: open through the hub or held by a program
     let text = stdout(&list);
-    if !text.is_empty() {
-        assert!(text.contains("STATE"), "{text}");
-    }
+    let busy = text.contains("open (hub)") || text.contains("held by");
+    assert_eq!(text.contains("STATE"), busy, "{text}");
     assert!(!stdout(&ww(&dir, &["list", "--direct"])).contains("STATE"));
     ww(&dir, &["hub", "stop"]);
     hub.wait().unwrap();
