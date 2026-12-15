@@ -70,7 +70,10 @@ def plain(value):
 
 
 def same(a, b):
-    """Equal and of the same kind: True is not 1, 1.0 is not 1."""
+    """Equal and of the same kind: True is not 1, 1.0 is not 1. An enum set decodes to a Python `set`, the corpus lists
+    its members."""
+    if isinstance(a, (set, frozenset)) and isinstance(b, list):
+        return len(a) == len(b) and a == set(b)
     if type(a) is not type(b):
         return False
     if isinstance(a, list):
