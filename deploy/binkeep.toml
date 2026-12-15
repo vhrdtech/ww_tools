@@ -1,0 +1,7 @@
+# What `just install` installs, in binkeep's list format: it puts this file as the user's drop-in ww_tools.toml
+# (`binkeep list put ww_tools`) and installs the set from target/deploy. Without binkeep, `just install` falls back
+# to `cargo install`.
+
+[[set.ww.bin]]
+name = "ww"
+kind = "cli"

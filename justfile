@@ -55,11 +55,11 @@ lint:
 py *args:
     WW_CWD="{{ invocation_directory() }}" uv run python -i scripts/console.py {{ args }}
 
-# Build ww and the release wheel. ww goes on PATH through tpm's kept-releases stack when tpm is installed, else
+# Build ww and the release wheel. ww goes on PATH through binkeep's kept releases where binkeep is installed, else
 # cargo install; the wheel stays in target/wheels for `uv pip install` or `uv add` in a project
 install: wheel
     cargo build --profile deploy --locked -p ww
-    if command -v tpm >/dev/null; then tpm install target/deploy/ww; else cargo install --locked --path ww; fi
+    if command -v binkeep >/dev/null; then binkeep list put ww_tools '{{justfile_directory()}}/deploy/binkeep.toml' && binkeep install ww '{{justfile_directory()}}/target/deploy'; else cargo install --locked --path ww; fi
 
 # Bring this PC up to main: refuse on local changes, pull --ff-only, install, check ww --version against main
 deploy:
