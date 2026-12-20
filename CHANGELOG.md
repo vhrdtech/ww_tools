@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+- Take wire_weaver 0.11.0 and ww_stdlib 0.11.0 (acc1d137): `ww` and the wheel link im_promise (CLT-101).
+
 ## [0.7.0] - 2026-12-15
 
 - Take ww_stdlib 0.10.0 with picoboot_host 0.2.0: `ww dfu rp flash` writes RP2350 A/B partitions (STD-143).
