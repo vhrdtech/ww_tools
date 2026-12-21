@@ -137,12 +137,14 @@ mod device {
 
         async fn process_bytes<'a>(
             &mut self,
+            origin: &wire_weaver::CallContext,
             out: &mut EventQueue<'_, Self::Lock>,
             medium: (),
             data: &[u8],
             scratch: &'a mut [u8],
         ) -> Result<&'a [u8], ShrinkWrapError> {
-            self.process_request_bytes(data, scratch, out, medium).await
+            self.process_request_from(origin, data, scratch, out, medium)
+                .await
         }
 
         fn version(&self) -> FullVersion<'_> {
@@ -162,6 +164,9 @@ struct LossySink<F> {
 impl<F: UsbFramingProtocol> ww_device::PacketSink for LossySink<F> {
     type Error = Disconnected;
     type Framing = F;
+    type Key = ();
+
+    fn switch_to(&mut self, _to: ()) {}
 
     async fn write_packet(&mut self, packet: &[u8]) -> Result<(), Self::Error> {
         if self.drop_at.fetch_sub(1, Ordering::SeqCst) == 0 {

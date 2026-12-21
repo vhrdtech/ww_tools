@@ -354,9 +354,9 @@ def test_quantities():
     assert float(q) == 3.3
     assert q.to_si() == 3.3
     assert api.voltage.encode(q).hex() == "12e40c"
-    # a number in the unit itself
+    # a number in the unit itself, in the narrowest type that keeps it as written (INT-30)
     v = api.voltage.decode(api.voltage.encode(1.5))
-    assert (str(v), v.storage, v.prefix) == ("1.5 V", "F64", "Unit")
+    assert (str(v), v.storage, v.prefix) == ("1.5 V", "F32", "Unit")
     assert api.voltage.decode(api.voltage.encode(5)).value == 5
 
     # compound unit
