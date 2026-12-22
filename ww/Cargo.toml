@@ -16,7 +16,7 @@ path = "src/main.rs"
 anyhow.workspace = true
 chunky_ww_cli.workspace = true
 logring_ww_cli.workspace = true
-wire_weaver_cli.workspace = true
+wire_weaver_cli = { workspace = true, features = ["gs_usb", "socketcan"] }
 ww_api.workspace = true
 ww_hub.workspace = true
 ww_snapshots.workspace = true

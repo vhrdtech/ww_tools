@@ -6,6 +6,9 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+- **Breaking:** Take wire_weaver 0.17.0 and ww_stdlib 0.18.0: rebuild tools that link these crates.
+- `ww --can` opens SocketCAN interfaces and gs_usb adapters by itself.
+
 ## [0.9.0] - 2026-12-22
 
 - Take wire_weaver 0.16.0 and ww_stdlib 0.17.0: `ww` commands reach a CAN node with `--can BUS:NODE` (TR-6).
