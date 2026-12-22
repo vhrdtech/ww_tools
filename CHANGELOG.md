@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-22
+
 - Take wire_weaver 0.16.0 and ww_stdlib 0.17.0: `ww` commands reach a CAN node with `--can BUS:NODE` (TR-6).
 
 ## [0.8.0] - 2026-12-22
