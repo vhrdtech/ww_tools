@@ -18,7 +18,11 @@ TARGET_DIR = WW_TOOLS / "target" / "wire_weaver_fixtures"
 
 @functools.cache
 def root() -> Path:
-    """The top of the locked wire_weaver checkout (fetches it when Cargo has not yet)."""
+    """The top of the locked wire_weaver checkout, fetched with all it pins itself.
+
+    `load_api` reads a fixture's dependencies as the checkout's own `Cargo.lock` has them, which may be other commits
+    than this workspace's.
+    """
     out = subprocess.run(
         ["cargo", "metadata", "--locked", "--format-version", "1"],
         cwd=WW_TOOLS,
@@ -28,7 +32,10 @@ def root() -> Path:
     )
     for package in json.loads(out.stdout)["packages"]:
         if package["name"] == "wire_weaver" and (package.get("source") or "").startswith("git+"):
-            return Path(package["manifest_path"]).parents[1]
+            top = Path(package["manifest_path"]).parents[1]
+            fetch = ["cargo", "fetch", "-q", "--locked", "--manifest-path", str(top / "Cargo.toml")]
+            subprocess.run(fetch, cwd=WW_TOOLS, check=True)
+            return top
     raise LookupError("Cargo.lock pins no wire_weaver from git")
 
 
