@@ -1,17 +1,13 @@
 //! Stream layouts on a tape from `#[track(..)]` (API-71) over a real bundle: wire_weaver's `tests/track_api`.
 
+use track_api as _;
 use ww_self::{ApiBundleOwned, ApiLevelOwned};
 use ww_tape::{Ends, EventsDef};
 use ww_tape_bundle::{LayoutError, NamePathError, StreamKind, stream_layout};
 
-/// The API `root` of the crate at `dir` in the wire_weaver repository: the checkout this workspace's `Cargo.lock`
-/// places (Cargo's git checkout, or a local `[patch]`).
-fn bundle(dir: &str, root: &str) -> ApiBundleOwned {
-    let mut sources = ww_snapshots::cargo::CargoSources::default();
-    sources.entry_dir = Some(env!("CARGO_MANIFEST_DIR").into());
-    let wire_weaver = sources.locate_crate("wire_weaver").unwrap();
-    let repo = wire_weaver[0].parent().unwrap();
-    wire_weaver_core::load(&repo.join(dir), Some(root.into()), false).unwrap()
+/// The API `root` of `api`, a dependency of this crate: with the versions this workspace's `Cargo.lock` pins.
+fn bundle(api: &str, root: &str) -> ApiBundleOwned {
+    wire_weaver_core::prelude::load_dep(api, Some(root)).unwrap()
 }
 
 fn id(level: &ApiLevelOwned, ident: &str) -> u32 {
@@ -26,7 +22,7 @@ fn kind(b: &ApiBundleOwned, path: &[u32]) -> StreamKind {
 /// channels.
 #[test]
 fn layouts_map_to_track_kinds() {
-    let b = bundle("tests/track_api", "Track");
+    let b = bundle("track_api", "Track");
     let r = &b.root;
     assert_eq!(
         kind(&b, &[id(r, "events")]),
@@ -70,7 +66,7 @@ fn layouts_map_to_track_kinds() {
 /// A state's items are instants, as a tape keeps a state track; a series has no events.
 #[test]
 fn a_state_is_kept_as_instants() {
-    let b = bundle("tests/track_api", "Track");
+    let b = bundle("track_api", "Track");
     let mode = stream_layout(&b, &[id(&b.root, "mode")]).unwrap();
     assert_eq!(mode.kind.events(), Some(EventsDef::INSTANTS));
     mode.check_dimensions(["input"]).unwrap();
@@ -84,7 +80,7 @@ fn a_state_is_kept_as_instants() {
 
 #[test]
 fn only_declared_dimensions() {
-    let b = bundle("tests/track_api", "Track");
+    let b = bundle("track_api", "Track");
     let events = stream_layout(&b, &[id(&b.root, "events")]).unwrap();
     events.check_dimensions(["producer", "input"]).unwrap();
     events.check_dimensions([]).unwrap();
@@ -105,7 +101,7 @@ fn only_declared_dimensions() {
 
 #[test]
 fn no_stream_no_layout() {
-    let b = bundle("tests/track_api", "Track");
+    let b = bundle("track_api", "Track");
     assert!(matches!(
         stream_layout(&b, &[id(&b.root, "detector")]),
         Err(LayoutError::NotAStream { name }) if name == "detector"

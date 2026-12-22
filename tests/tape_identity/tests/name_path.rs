@@ -1,19 +1,15 @@
 //! Track keys by name path (STD-125) over real bundles: keyed arrays hash the key, not the index the device gave.
 
 use keyed_api::{Endpoint, FlowKey, Port, Proto};
+use thermo_api as _;
 use wire_weaver::prelude::SerializeShrinkWrapOwned;
 use ww_si::origins::DeviceMicros;
 use ww_tape::{Segment, api_root_id, track_key};
 use ww_tape_bundle::{NamePathError, key_in_bundle, name_path};
 
-/// The API `root` of the crate at `dir` in the wire_weaver repository: the checkout this workspace's `Cargo.lock`
-/// places (Cargo's git checkout, or a local `[patch]`).
-fn bundle(dir: &str, root: &str) -> ww_self::ApiBundleOwned {
-    let mut sources = ww_snapshots::cargo::CargoSources::default();
-    sources.entry_dir = Some(env!("CARGO_MANIFEST_DIR").into());
-    let wire_weaver = sources.locate_crate("wire_weaver").unwrap();
-    let repo = wire_weaver[0].parent().unwrap();
-    wire_weaver_core::load(&repo.join(dir), Some(root.into()), false).unwrap()
+/// The API `root` of `api`, a dependency of this crate: with the versions this workspace's `Cargo.lock` pins.
+fn bundle(api: &str, root: &str) -> ww_self::ApiBundleOwned {
+    wire_weaver_core::prelude::load_dep(api, Some(root)).unwrap()
 }
 
 fn id(level: &ww_self::ApiLevelOwned, ident: &str) -> u32 {
@@ -38,7 +34,7 @@ fn flow_key(port: u16) -> Vec<u8> {
 /// Two runs give flows A and B the indices in another order: each flow's tracks keep their key.
 #[test]
 fn keyed_tracks_keep_their_key_whatever_the_index() {
-    let b = bundle("tests/keyed_api", "Dissector");
+    let b = bundle("keyed_api", "Dissector");
     let flow = id(&b.root, "flow");
     let flow_level = b
         .traits
@@ -81,7 +77,7 @@ fn keyed_tracks_keep_their_key_whatever_the_index() {
 
 #[test]
 fn keyed_index_needs_its_key() {
-    let b = bundle("tests/keyed_api", "Dissector");
+    let b = bundle("keyed_api", "Dissector");
     let flow = id(&b.root, "flow");
     let clear = id(&b.root, "clear");
     let a = flow_key(1);
@@ -110,7 +106,7 @@ fn keyed_index_needs_its_key() {
 /// The key companion's own stream, `flow_keys.keys`, is named by its fixed level.
 #[test]
 fn key_companion_items_are_named() {
-    let b = bundle("tests/keyed_api", "Dissector");
+    let b = bundle("keyed_api", "Dissector");
     let flow_keys = id(&b.root, "flow_keys");
     let keys = ww_self::keys::KEYS;
     assert_eq!(
@@ -162,8 +158,8 @@ fn tap_keys_from_the_public_names() {
 /// `amp_gain` on line 3, its identity name still `gain` (INT-17). The API root id ignores the crate's major.
 #[test]
 fn renamed_resource_keeps_its_key_across_a_break() {
-    let w2 = bundle("tests/thermo_api", "wire_v2::Thermo");
-    let w3 = bundle("tests/thermo_api", "wire_v3::Thermo");
+    let w2 = bundle("thermo_api", "wire_v2::Thermo");
+    let w3 = bundle("thermo_api", "wire_v3::Thermo");
     let on_w2 = key_in_bundle(&w2, &[id(&w2.root, "gain")], &[]).unwrap();
     let on_w3 = key_in_bundle(&w3, &[id(&w3.root, "amp_gain")], &[]).unwrap();
     assert_eq!(on_w2, on_w3);

@@ -3869,11 +3869,12 @@ name = "tape_identity"
 version = "0.1.0"
 dependencies = [
  "keyed_api",
+ "thermo_api",
+ "track_api",
  "wire_weaver",
  "wire_weaver_core",
  "ww_self",
  "ww_si",
- "ww_snapshots",
  "ww_tap",
  "ww_tap_decoder",
  "ww_tape",
@@ -3982,6 +3983,15 @@ dependencies = [
  "wire_weaver_client",
  "ww_client_server",
  "ww_device",
+]
+
+[[package]]
+name = "thermo_api"
+version = "4.0.0"
+source = "git+https://github.com/vhrdtech/wire_weaver#6b212a0ba4c6498c7020c2a41d0be57e1941ba2c"
+dependencies = [
+ "ww_api",
+ "ww_si",
 ]
 
 [[package]]
@@ -4231,6 +4241,15 @@ dependencies = [
  "thread_local",
  "tracing-core",
  "tracing-log",
+]
+
+[[package]]
+name = "track_api"
+version = "0.1.0"
+source = "git+https://github.com/vhrdtech/wire_weaver#6b212a0ba4c6498c7020c2a41d0be57e1941ba2c"
+dependencies = [
+ "ww_api",
+ "ww_si",
 ]
 
 [[package]]

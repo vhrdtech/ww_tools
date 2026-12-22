@@ -11,11 +11,12 @@ repository.workspace = true
 
 [dev-dependencies]
 keyed_api.workspace = true
+thermo_api.workspace = true
+track_api.workspace = true
 wire_weaver.workspace = true
 wire_weaver_core.workspace = true
 ww_self.workspace = true
 ww_si = { workspace = true, features = ["std"] }
-ww_snapshots.workspace = true
 ww_tap = { workspace = true, features = ["std"] }
 ww_tap_decoder.workspace = true
 ww_tape = { workspace = true, features = ["std"] }

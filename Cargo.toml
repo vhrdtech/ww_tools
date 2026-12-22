@@ -38,12 +38,14 @@ toml = { version = "1", default-features = false, features = ["parse"] }
 # (`cargo update -p NAME` moves it).
 # logring and chunky_mcu_updater: their `ww logring`, `ww chunky` commands and logring's Python module
 chunky_ww_cli = { git = "https://github.com/romixlab/chunky_mcu_updater" }
-# wire_weaver's test fixtures: the decoder's test device and its stand-in global trait, keyed paths
+# wire_weaver's test fixtures: the decoder's test device and its stand-in global trait, keyed paths, tracks
 global_fixture_api = { version = "0.1.0", git = "https://github.com/vhrdtech/wire_weaver", default-features = false }
 keyed_api = { version = "0.1.0", git = "https://github.com/vhrdtech/wire_weaver" }
 logring_py = { git = "https://github.com/vhrdtech/logring" }
 logring_ww_cli = { git = "https://github.com/vhrdtech/logring" }
 tests_common = { version = "0.1.0", git = "https://github.com/vhrdtech/wire_weaver" }
+thermo_api = { version = "4.0.0", git = "https://github.com/vhrdtech/wire_weaver" }
+track_api = { version = "0.1.0", git = "https://github.com/vhrdtech/wire_weaver" }
 # wire_weaver: the generic commands, the Python module library, the snapshot embedding, and the client, link and
 # tap crates the tap decoder reads
 wire_weaver = { version = "0.17.0", git = "https://github.com/vhrdtech/wire_weaver" }
