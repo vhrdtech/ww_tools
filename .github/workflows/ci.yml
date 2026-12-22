@@ -1,99 +1,51 @@
 name: CI
 
+# The standard workflow, the same in every repository: `lint` runs `just lint`, `test` runs `just test`, so a PC and
+# CI run the same recipe. The toolchain is rust-toolchain.toml's; tools are prebuilt binaries at the versions named
+# here. Jobs beyond these two have their own names below them.
+
 on:
+  push:
+    branches: [main, next]
+  pull_request:
   merge_group:
   workflow_dispatch:
   workflow_call:
-  pull_request:
-  push:
-    branches: [main]
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  fmt:
-    name: rustfmt
+  lint:
+    name: just lint
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y libudev-dev
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
-          components: rustfmt
-          cache: false
-      - run: cargo fmt --all --check
-
-  manifests:
-    name: cargo sort, taplo
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-sort,taplo-cli
-      # --grouped keeps the blank line separated groups in [workspace.dependencies]
-      - run: cargo sort --workspace --grouped --check
-      - run: taplo fmt --check
-
-  typos:
-    name: typos
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: crate-ci/typos@v1
-
-  clippy:
-    name: clippy, rustdoc, machete
-    runs-on: ubuntu-latest
-    env:
-      RUSTDOCFLAGS: -D warnings
-    steps:
-      - uses: actions/checkout@v7
-      - name: Install system dependencies
-        run: sudo apt-get update && sudo apt-get install -y libudev-dev
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
-        with:
-          components: clippy
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-machete
-      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
-      - run: cargo doc --workspace --no-deps --all-features
-      - run: cargo machete
+          tool: just@1.59.0,cargo-sort@2.1.5,typos@1.52.2,taplo@0.10.0,cargo-machete@0.10.1
+      - run: just lint
 
   test:
-    name: test
+    name: just test
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v7
-      - name: Install system dependencies
-        run: sudo apt-get update && sudo apt-get install -y libudev-dev
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
-      - uses: taiki-e/install-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y libudev-dev
+      - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
-          tool: cargo-nextest
-      - run: cargo nextest run --workspace --all-targets --profile ci
-      # nextest does not run doctests
-      - run: cargo test --workspace --doc
-
-  python:
-    name: Python tests and the release wheel
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Install system dependencies
-        run: sudo apt-get update && sudo apt-get install -y libudev-dev
-      - uses: actions-rust-lang/setup-rust-toolchain@v2
-      - uses: astral-sh/setup-uv@v10.2.0
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: just
-      - run: just test-py
-      - run: just check
+          tool: just@1.59.0,cargo-nextest@0.9.151
+      - run: just test
