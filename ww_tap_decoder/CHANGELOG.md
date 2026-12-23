@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Breaking
+
+- Tapes are written with ww_tape 0.31.1; each track states ww_tap's wire line. Tapes of ww_tape 0.4 may not open.
+
 ### Features
 
 - `with_local_cache` looks up bundles through the resolver (`wire_weaver_client::load_by_hash`), embedded sets included.
