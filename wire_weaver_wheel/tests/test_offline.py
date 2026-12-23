@@ -351,7 +351,7 @@ def test_quantities():
     assert (q.value, q.prefix, q.exponent, q.storage) == (3300, "Milli", -3, "U16")
     assert (q.symbol, q.unit) == ("V", "Volt")
     assert q.dim == {"kg": 1, "m": 2, "s": -3, "A": -1}
-    assert float(q) == 3.3
+    assert q.number == 3.3
     assert q.to_si() == 3.3
     assert api.voltage.encode(q).hex() == "12e40c"
     # a number in the unit itself, in the narrowest type that keeps it as written (INT-30)
@@ -464,13 +464,13 @@ def test_points():
     assert isinstance(t, ww.Quantity)
     assert str(t) == "25.5 °C"
     assert (t.symbol, t.origin, t.unit) == ("°C", "BoardTemp", "Kelvin")
-    assert float(t) == 25.5
+    assert t.number == 25.5
     assert t.to_si() == pytest.approx(298.65)
     # Heading::from_raw(9000): Fixed<Degree, Centi, u16>, an Angle<Degree> wraps every 360°
     h = api.heading.decode((9000).to_bytes(2, "little"))
     assert str(h) == "90 °"
     assert (h.symbol, h.origin) == ("°", "Angle")
-    assert float(h) == 90.0
+    assert h.number == 90.0
     assert h.to_si() == pytest.approx(math.pi / 2)
     # a Quantity read from the same origin writes back exactly (CLT-65 review): dev.p.write(dev.p.read()) again
     assert api.board_temp.encode(t).hex() == (128).to_bytes(2, "little", signed=True).hex()
@@ -492,7 +492,7 @@ def test_mars_climate_orbiter():
     assert (str(q), q.unit) == ("2 lbf·s", "Times<PoundForce, Second>")
     si = q.convert("Times<Newton, Second>")
     assert str(si) == "8896443230521 pN·s"
-    assert abs(float(si) - 8.896443230521) < 1e-12
+    assert abs(si.number - 8.896443230521) < 1e-12
     assert str(si.convert(q)) == "2 lbf·s"
     with pytest.raises(ValueError, match="dimension"):
         q.convert("Times<PoundAvdp, Second>")

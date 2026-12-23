@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+- **Breaking:** `float()` of a quantity with a unit raises in Python: write `q.number`. See `wire_weaver_wheel`.
+
 ## [0.12.0] - 2026-12-23
 
 - **Breaking:** Take wire_weaver 0.19.0 and ww_stdlib 0.21.0: rebuild tools that link these crates.
