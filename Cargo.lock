@@ -5007,7 +5007,7 @@ dependencies = [
 
 [[package]]
 name = "wire_weaver_wheel"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "logring_py",
  "pyo3",
@@ -5024,7 +5024,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "ww"
-version = "0.11.0"
+version = "0.12.0"
 dependencies = [
  "anyhow",
  "chunky_ww_cli",
