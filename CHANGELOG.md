@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+- `ww_tap_decoder` reads answers on Data2 and tells who sent each message; older captures still decode (EVO-113).
+
 ## [0.12.0] - 2026-12-23
 
 - **Breaking:** Take wire_weaver 0.19.0 and ww_stdlib 0.21.0: rebuild tools that link these crates.

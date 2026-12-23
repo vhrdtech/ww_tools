@@ -127,13 +127,14 @@ fn the_tape_and_tap_bundles_are_in_the_snapshots() {
     }
 }
 
+fn bytes(x: &impl SerializeShrinkWrap) -> Vec<u8> {
+    let mut buf = [0u8; 256];
+    x.to_ww_bytes(&mut buf).unwrap().to_vec()
+}
+
 /// Records fed one by one: a session put again is not news, a gap is given out and counted.
 #[test]
 fn record_input_sessions_and_gaps() {
-    fn bytes(x: &impl SerializeShrinkWrap) -> Vec<u8> {
-        let mut buf = [0u8; 256];
-        x.to_ww_bytes(&mut buf).unwrap().to_vec()
-    }
     let mut d = Decoder::default().with_resolver(crate::test_resolver());
     let session = |peer: &str| {
         let s = host_session(Medium::InProcessUsb, Framer::None, 64, peer);
@@ -209,4 +210,141 @@ fn a_reader_picks_a_device_by_its_serial() {
         }
     }
     assert_eq!(of_b, ["on B"]);
+}
+
+/// The first word of a message's API title and the number of the request it answers.
+type ApiReading = Option<(String, Option<u64>)>;
+
+/// Feeds `messages` (direction, kind, bytes) to a host's tap after a hello of link generation `generation`, and gives
+/// back each message's sender and what its API reading is: the title's first word, and the request a reply is for.
+fn read_messages(
+    generation: Option<u8>,
+    messages: &[(Dir, Kind, Vec<u8>)],
+) -> Vec<(Option<Role>, ApiReading)> {
+    let mut d = Decoder::default().with_resolver(crate::test_resolver());
+    let session = host_session(Medium::Can, Framer::None, 64, "dev");
+    d.record(0, ids::SESSION, 0, &bytes(&session));
+    let hello = generation.map(|link| {
+        let mut hello = Hello::new(Role::Device, 1, 7);
+        hello.generations.link = link;
+        (Dir::Rx, Kind::Hello, hello.to_bytes().to_vec())
+    });
+    let mut next_no = [0u64; 2];
+    for (t, (dir, kind, payload)) in (1u64..).zip(hello.iter().chain(messages)) {
+        let no = &mut next_no[*dir as usize];
+        let record = ww_tap::Message {
+            no: wire_weaver::shrink_wrap::UVlq64(*no),
+            kind: *kind as u8,
+            bytes: RefVec::Slice { slice: payload },
+        };
+        *no += 1;
+        let stream = match dir {
+            Dir::Tx => ids::TX_MESSAGES,
+            Dir::Rx => ids::RX_MESSAGES,
+        };
+        d.record(0, stream, t, &bytes(&record));
+    }
+    d.finish();
+    let mut read = vec![];
+    while let Some(x) = d.next() {
+        if let What::Message(m) = x.what
+            && m.kind != Kind::Hello as u8
+        {
+            let api = m.api.map(|a| {
+                let what = a.title.split(' ').next().unwrap().to_owned();
+                (what, a.reply_to.map(|(no, _)| no))
+            });
+            read.push((m.sender, api));
+        }
+    }
+    read
+}
+
+fn request(seq: u32) -> Vec<u8> {
+    bytes(&Request {
+        seq: UVlq32Backfill(seq),
+        path_kind: PathKind::Absolute {
+            path: RefVec::Slice { slice: &[] },
+        },
+        priority: wire_weaver::Priority::NORMAL.to_wire(),
+        context: Default::default(),
+        kind: ww_client_server::RequestKind::Read,
+    })
+}
+
+fn event(seq: u32) -> Vec<u8> {
+    bytes(&Event {
+        seq: wire_weaver::shrink_wrap::UVlq32(seq),
+        result: Ok(ww_client_server::EventKind::Written),
+    })
+}
+
+fn api(what: &str, reply_to: Option<u64>) -> ApiReading {
+    Some((what.to_owned(), reply_to))
+}
+
+/// A capture from before link generation 2 has the answers on Data0, and so may one that starts after the hello: they
+/// are read by their direction.
+#[test]
+fn answers_on_data0_of_an_old_capture() {
+    for generation in [Some(1), None] {
+        let read = read_messages(
+            generation,
+            &[
+                (Dir::Tx, Kind::Data0, request(5)),
+                (Dir::Rx, Kind::Data0, event(5)),
+                (Dir::Tx, Kind::Ping, vec![]),
+                (Dir::Rx, Kind::Ping, vec![]),
+                (Dir::Rx, Kind::Loopback, vec![0; 8]),
+                // the reason alone: its last byte is no role
+                (Dir::Rx, Kind::Disconnect, vec![1, b'H']),
+            ],
+        );
+        let (host, device) = (Some(Role::Host), Some(Role::Device));
+        let want = [
+            (host, api("Request", None)),
+            (device, api("Event", Some(0))),
+            (host, None),
+            (device, None),
+            (device, None),
+            (device, None),
+        ];
+        assert_eq!(read, want, "generation {generation:?}");
+    }
+}
+
+/// From link generation 2 on a message tells its sender: two peers that call each other with the same seqs on one
+/// link keep their calls apart.
+#[test]
+fn sessions_both_ways_on_one_link() {
+    let read = read_messages(
+        Some(2),
+        &[
+            (Dir::Tx, Kind::Data0, request(5)),
+            (Dir::Rx, Kind::Data0, request(5)),
+            (Dir::Tx, Kind::Data2, event(5)),
+            (Dir::Rx, Kind::Data2, event(5)),
+            (Dir::Rx, Kind::Ping, vec![]),
+            (Dir::Tx, Kind::DevicePing, vec![]),
+            (Dir::Tx, Kind::DeviceLoopback, vec![0; 8]),
+            (Dir::Rx, Kind::Disconnect, vec![0, b'H']),
+            (Dir::Rx, Kind::Disconnect, vec![0, b'D']),
+            (Dir::Rx, Kind::Data1, vec![1, 2, 3]),
+        ],
+    );
+    let (host, device) = (Some(Role::Host), Some(Role::Device));
+    let want = [
+        (host, api("Request", None)),
+        (host, api("Request", None)),
+        // the peer's request is its second message, after the hello
+        (device, api("Event", Some(1))),
+        (device, api("Event", Some(0))),
+        (host, None),
+        (device, None),
+        (device, None),
+        (host, None),
+        (device, None),
+        (None, None),
+    ];
+    assert_eq!(read, want);
 }

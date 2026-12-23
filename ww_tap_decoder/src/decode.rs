@@ -5,7 +5,7 @@
 //!   the messages in it;
 //! - a cross-check of every reassembled message against the message the transport recorded: a difference is a framer
 //!   bug, flagged on the message ([Check::Mismatch]);
-//! - the link layer (`ww_link` kinds) and the API layer: requests and events explained with the device's API bundle
+//! - the link layer (`ww_link` kinds, and which side sent each message, of old captures too) and the API layer: requests and events explained with the device's API bundle
 //!   ([wire_weaver_client::envelope]), replies paired with their request by seq, so a return value is explained by its method
 //!   without being told which one;
 //! - [Stats] of the framer and the link.
@@ -24,9 +24,9 @@ use wire_weaver::shrink_wrap::{
     BufReader, DeserializeShrinkWrap, DeserializeShrinkWrapOwned, UVlq32Backfill,
 };
 use ww_client_server::{Event, PathKind, Request};
-use ww_link::DeviceInfoOwned;
+use ww_link::{DeviceInfoOwned, Hello, Kind, Role};
 use ww_self::ApiBundleOwned;
-use ww_tap::{Dir, FrameOwned, LinkEventOwned, MessageOwned, SessionOwned, ids};
+use ww_tap::{Dir, FrameOwned, LinkEventOwned, MessageOwned, SessionOwned, Side, ids};
 use ww_tape::{Block, ClockNum, Describe, TrackNum};
 
 use wire_weaver_client::DynResource;
@@ -37,6 +37,10 @@ use wire_weaver_client::envelope::{
 use crate::reassembly::{FrameOutcome, FramePart, HelloFrame, Reassembled, Reassembler, walker};
 use crate::stats::Stats;
 use crate::tape::{LinkIdentity, link_stream_of};
+
+/// The first `ww_link` generation whose messages tell who sent them (EVO-113 in wire_weaver). Before it a device
+/// answered on Data0, the kind of the requests.
+const DIRECTED_LINK_GENERATION: u8 = 2;
 
 /// Settings of a [Decoder].
 #[derive(Clone, Debug)]
@@ -130,6 +134,9 @@ pub struct MessageInfo {
     pub check: Check,
     /// `ww_link` kind name.
     pub link_kind: &'static str,
+    /// Which side of a session sent it: read from the message itself from link generation 2 on, before it (or with no
+    /// hello seen) from the direction and the side that taps. None for a message of no session.
+    pub sender: Option<Role>,
     /// A data message read as a request or an event.
     pub api: Option<ApiInfo>,
 }
@@ -200,7 +207,11 @@ struct LinkState {
     root_tried: bool,
     tx: DirState,
     rx: DirState,
-    requests: HashMap<u32, RequestSent>,
+    /// Requests without a reply so far, by the direction they went and their seq: two peers that call each other count
+    /// their seqs on their own.
+    requests: HashMap<(Dir, u32), RequestSent>,
+    /// The link generation of the newest hello, None before one is seen.
+    generation: Option<u8>,
 }
 
 impl LinkState {
@@ -208,6 +219,31 @@ impl LinkState {
         match dir {
             Dir::Tx => &mut self.tx,
             Dir::Rx => &mut self.rx,
+        }
+    }
+
+    /// The direction the tapping side's own requests go, or the peer's when a device taps.
+    fn request_dir(&self) -> Dir {
+        match self.session.as_ref().map(|s| s.side) {
+            Some(Side::Device) => Dir::Rx,
+            Some(Side::Host | Side::Unknown(_)) | None => Dir::Tx,
+        }
+    }
+
+    /// Which side of a session sent a message, see [MessageInfo::sender].
+    fn sender(&self, dir: Dir, kind: u8, bytes: &[u8]) -> Option<Role> {
+        let directed = self
+            .generation
+            .is_some_and(|g| g >= DIRECTED_LINK_GENERATION);
+        match Kind::from_repr(kind)? {
+            Kind::Data1 | Kind::Nop => None,
+            // the same in every generation, or not sent before the kinds told the sender
+            Kind::Hello | Kind::Data2 | Kind::DevicePing | Kind::DeviceLoopback => {
+                ww_link::sender_of(kind, bytes)
+            }
+            _ if directed => ww_link::sender_of(kind, bytes),
+            _ if dir == self.request_dir() => Some(Role::Host),
+            _ => Some(Role::Device),
         }
     }
 }
@@ -757,10 +793,19 @@ impl Decoder {
             (None, Some(b)) => (None, b.kind, b.bytes, b.parts, Check::NoRecord),
             (None, None) => return,
         };
-        let api = if kind <= ww_link::Kind::Data2 as u8 && !bytes.is_empty() {
-            self.api(link, dir, t, no.unwrap_or(u64::MAX), &bytes)
-        } else {
-            None
+        let l = self.links.entry(link).or_default();
+        if kind == Kind::Hello as u8
+            && let Ok(hello) = Hello::from_bytes(&bytes)
+        {
+            l.generation = Some(hello.generations.link);
+        }
+        let sender = l.sender(dir, kind, &bytes);
+        let data = kind == Kind::Data0 as u8 || kind == Kind::Data2 as u8;
+        let api = match sender {
+            Some(sender) if data && !bytes.is_empty() => {
+                self.api(link, dir, sender, t, no.unwrap_or(u64::MAX), &bytes)
+            }
+            _ => None,
         };
         self.out.push_back(Decoded {
             link: Some(link),
@@ -773,6 +818,7 @@ impl Decoder {
                 frames,
                 check,
                 link_kind: kind_name(kind),
+                sender,
                 api,
             }),
         });
@@ -801,11 +847,27 @@ impl Decoder {
         l.root.clone()
     }
 
-    fn api(&mut self, link: u32, dir: Dir, t: u64, no: u64, bytes: &[u8]) -> Option<ApiInfo> {
-        let root = self.root(link);
+    /// A data message as the API call it is: a request when a host sent it, else an event.
+    fn api(
+        &mut self,
+        link: u32,
+        dir: Dir,
+        sender: Role,
+        t: u64,
+        no: u64,
+        bytes: &[u8],
+    ) -> Option<ApiInfo> {
+        let request_dir = match (sender, dir) {
+            (Role::Host, dir) => dir,
+            (Role::Device, Dir::Tx) => Dir::Rx,
+            (Role::Device, Dir::Rx) => Dir::Tx,
+        };
+        // the session's device info is of the device called this way; the API of the session the other way is unknown
+        let known = self.links.get(&link)?.request_dir() == request_dir;
+        let root = if known { self.root(link) } else { None };
         let explain = self.config.explain;
-        match dir {
-            Dir::Tx => {
+        match sender {
+            Role::Host => {
                 // the seq alone pairs a reply, also when the rest doesn't read as a request
                 let seq = BufReader::new(bytes).read::<UVlq32Backfill>().ok()?.0;
                 let r = Request::from_ww_bytes(bytes).ok();
@@ -840,7 +902,7 @@ impl Decoder {
                         Some(ww_client_server::RequestKind::Observe { .. })
                     );
                     l.requests.insert(
-                        seq,
+                        (request_dir, seq),
                         RequestSent {
                             no,
                             t,
@@ -857,13 +919,13 @@ impl Decoder {
                     envelope,
                 })
             }
-            Dir::Rx => {
+            Role::Device => {
                 let e = Event::from_ww_bytes(bytes).ok()?;
                 let seq = e.seq.0;
                 let sent = if seq != 0 {
                     self.links
                         .get_mut(&link)
-                        .and_then(|l| l.requests.remove(&seq))
+                        .and_then(|l| l.requests.remove(&(request_dir, seq)))
                 } else {
                     None
                 };
@@ -933,8 +995,8 @@ pub fn session_wire_version(session: &SessionOwned) -> Option<ww_version::WireVe
 
 /// `ww_link` kind name.
 pub fn kind_name(kind: u8) -> &'static str {
-    use ww_link::Kind::*;
-    match ww_link::Kind::from_repr(kind) {
+    use Kind::*;
+    match Kind::from_repr(kind) {
         Some(Data0) => "Data0",
         Some(Data1) => "Data1",
         Some(Data2) => "Data2",
@@ -948,6 +1010,8 @@ pub fn kind_name(kind: u8) -> &'static str {
         Some(Stats) => "Stats",
         Some(Loopback) => "Loopback",
         Some(Disconnect) => "Disconnect",
+        Some(DevicePing) => "DevicePing",
+        Some(DeviceLoopback) => "DeviceLoopback",
         None => "unknown",
     }
 }

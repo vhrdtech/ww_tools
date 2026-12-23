@@ -5,9 +5,11 @@
 ### Breaking
 
 - Tapes are written with ww_tape 0.31.1; each track states ww_tap's wire line. Tapes of ww_tape 0.4 may not open.
+- Data2 messages read as answers and Data1 is no API call: Chorus has it (EVO-113).
 
 ### Features
 
+- `MessageInfo::sender`: the host or the device; answers on Data0 of older captures still read (EVO-113).
 - `with_local_cache` looks up bundles through the resolver (`wire_weaver_client::load_by_hash`), embedded sets included.
 - `define_link_tracks` defines a `#[track(state)]` stream as a state track; `TapLayouts::is_state` (API-74).
 - `define_link_tracks` lays tap tracks out by `LinkTap`'s `#[track]` (`TapLayouts`) and refuses undeclared dimensions; it returns a `Result` (API-71).

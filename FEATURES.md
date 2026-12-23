@@ -73,7 +73,8 @@ support, what is being worked on and what is planned, for humans and AI agents a
   (`Decoder::record`, `session`, `gap`) or blocks (`feed`). Tests: a dynamic client against `ww_device::Server` over
   simulated USB with a capture writer of the tests, shared packets, split replies, a lost packet (with and without
   the frame counter), captures replayed identically, a global trait named on full and traits-only connections, a
-  quantity whose unit is sent by reference decoded from the sent bundle alone.
+  quantity whose unit is sent by reference decoded from the sent bundle alone. The sender of a message is read by the
+  link generation of its hello (EVO-113 in wire_weaver): captures from before generation 2 have the answers on Data0.
 
 ## Standard library (STD)
 
