@@ -9,6 +9,7 @@
 
 ### Breaking
 
+- `float()` of a `Quantity` with a unit raises `TypeError`: write `q.number` (wire_weaver TOOL-46).
 - Repository: the wheel lives in [vhrdtech/ww_tools](https://github.com/vhrdtech/ww_tools) with its history; `just wheel` there builds it.
 
 ### Fixes
