@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+- **Breaking:** Take wire_weaver 0.21.0 and ww_stdlib 0.23.0: rebuild tools that link these crates. `ww list` names boards.
+
 ## [0.13.0] - 2026-12-24
 
 - **Breaking:** Take wire_weaver 0.20.0 and ww_stdlib 0.22.0: `ww` no longer talks to older firmware; update both (EVO-113).
