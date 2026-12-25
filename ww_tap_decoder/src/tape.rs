@@ -137,6 +137,8 @@ pub fn define_clocks(defs: &mut Definitions, wall_ns_at_zero: u64) -> ClockNum {
             resolution: Magnitude::pow10(-9).into(),
             origin: ClockOrigin::SessionStart,
             label: "tap",
+            // the owner of the piece
+            owner: [0; 32],
         })
         .expect("the tap clock definition is valid");
     let wall = defs
@@ -146,6 +148,7 @@ pub fn define_clocks(defs: &mut Definitions, wall_ns_at_zero: u64) -> ClockNum {
             resolution: Magnitude::pow10(-9).into(),
             origin: ClockOrigin::UnixEpoch,
             label: "wall",
+            owner: [0; 32],
         })
         .expect("the wall clock definition is valid");
     let segments = [MapSegment::offset(0, wall_ns_at_zero as i64)];
