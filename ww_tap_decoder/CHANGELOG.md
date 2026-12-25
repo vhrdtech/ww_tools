@@ -4,7 +4,7 @@
 
 ### Breaking
 
-- Tapes are written with ww_tape 0.31.1; each track states ww_tap's wire line. Tapes of ww_tape 0.4 may not open.
+- Tapes are written with ww_tape 0.34.1; each track states ww_tap's wire line. Tapes of ww_tape 0.4 may not open.
 - Data2 messages read as answers and Data1 is no API call: Chorus has it (EVO-113).
 
 ### Features
