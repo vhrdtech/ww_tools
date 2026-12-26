@@ -6,6 +6,14 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Added
+
+- `ww lifecycle` shows and tests what a device does when its host is gone; `ww hold` runs a program under a hold.
+
+### Changed
+
+- Takes wire_weaver 0.23.0 and ww_stdlib 0.25.0.
+
 ## [0.15.1] - 2026-12-25
 
 - Take ww_tape 0.34.1: tapes from ww_tape 0.34 open here. Older programs may not open new tapes.
