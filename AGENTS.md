@@ -66,7 +66,7 @@ Single test: `cargo nextest run -p ww <test>` (nextest is required); `cd wire_we
   home and `WW_OFFLINE=1`.
 - The Python tests use WireWeaver's fixtures (`tests/conformance`, `tests/*_api`, `hub_pytest_device`,
   `thermo_devices`) from Cargo's checkout of the locked wire_weaver commit; the devices are built from it with its own
-  lock into `target/wire_weaver_fixtures`. A fixture changes in wire_weaver, never here.
+  lock into `target/wire_weaver_fixtures/COMMIT`. A fixture changes in wire_weaver, never here.
 - Tests run on a scratch WireWeaver home with no fetch (`.config/test-home.sh`); none reads `~/.wire_weaver`.
 
 ## Dependencies

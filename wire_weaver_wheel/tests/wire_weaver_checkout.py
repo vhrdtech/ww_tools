@@ -3,11 +3,12 @@
 The API crates (`tests/*_api`), the conformance corpus and the simulated devices (`hub_pytest_device`,
 `thermo_devices`) live in the wire_weaver repository. Cargo's checkout of the locked commit holds them, so the
 tests read the fixtures of the exact framework the wheel is built with. The devices are built from that checkout
-with its own `Cargo.lock`, into this workspace's `target/`.
+with its own `Cargo.lock`, into this workspace's `target/`, a folder per commit.
 """
 
 import functools
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -39,8 +40,23 @@ def root() -> Path:
     raise LookupError("Cargo.lock pins no wire_weaver from git")
 
 
+def target_dir(checkout: Path, base: Path = TARGET_DIR) -> Path:
+    """The build folder of `checkout` in `base`. Those of other commits are deleted.
+
+    Cargo takes sources under its home for unchanging, and a crate of two checkouts has one name in a build folder:
+    in a shared one, the crates of the commit before count as fresh and are linked with the new ones.
+    """
+    own = base / checkout.name
+    if base.is_dir():
+        for other in base.iterdir():
+            if other != own:
+                shutil.rmtree(other) if other.is_dir() else other.unlink()
+    return own
+
+
 def binary(package: str, name: str) -> Path:
     """Builds the binary `name` of the wire_weaver test crate `package` and returns its path."""
+    target = target_dir(root())
     subprocess.run(
         [
             "cargo",
@@ -50,7 +66,7 @@ def binary(package: str, name: str) -> Path:
             "--manifest-path",
             str(root() / "Cargo.toml"),
             "--target-dir",
-            str(TARGET_DIR),
+            str(target),
             "-p",
             package,
             "--bin",
@@ -59,6 +75,6 @@ def binary(package: str, name: str) -> Path:
         cwd=WW_TOOLS,
         check=True,
     )
-    exe = TARGET_DIR / "debug" / (name + ".exe" if sys.platform == "win32" else name)
+    exe = target / "debug" / (name + ".exe" if sys.platform == "win32" else name)
     assert exe.exists(), f"{exe} missing after cargo build"
     return exe
