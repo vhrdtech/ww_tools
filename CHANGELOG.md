@@ -6,6 +6,11 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** Take wire_weaver 0.25.0 and ww_stdlib 0.27.0: rebuild tools that link these crates.
+- `ww lifecycle` tells when a device does not describe its safe values or takes no holds.
+
 ## [0.16.0] - 2026-12-27
 
 ### Added
