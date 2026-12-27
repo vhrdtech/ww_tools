@@ -12,7 +12,7 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ### Changed
 
-- Takes wire_weaver 0.23.0 and ww_stdlib 0.25.0.
+- **Breaking:** Take wire_weaver 0.24.0 and ww_stdlib 0.26.0: rebuild tools that link these crates.
 
 ## [0.15.1] - 2026-12-25
 
