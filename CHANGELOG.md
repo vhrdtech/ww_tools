@@ -6,6 +6,10 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** Take wire_weaver 0.26.0 and ww_stdlib 0.28.0: rebuild tools that link these crates.
+
 ## [0.17.0] - 2026-12-27
 
 ### Changed
