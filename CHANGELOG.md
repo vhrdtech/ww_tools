@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-27
+
 ### Added
 
 - `ww lifecycle` shows and tests what a device does when its host is gone; `ww hold` runs a program under a hold.
