@@ -6,6 +6,14 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Added
+
+- `ww bus schedule` draws a bus's time-triggered cycle and compares each node's table and slot counts (CBUS-23).
+
+### Changed
+
+- **Breaking:** Take wire_weaver 0.28.0 and ww_stdlib 0.30.0: rebuild tools that link these crates.
+
 ## [0.19.1] - 2026-12-28
 
 ### Changed
