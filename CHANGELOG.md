@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-29
+
 ### Added
 
 - `ww bus schedule` draws a bus's time-triggered cycle and compares each node's table and slot counts (CBUS-23).
