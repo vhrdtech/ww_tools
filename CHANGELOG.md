@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.19.1] - 2026-12-28
+
 ### Changed
 
 - Take wire_weaver 0.27.3 and ww_stdlib 0.29.1: `ww` and the wheel read model format 0.19 of new firmware.
