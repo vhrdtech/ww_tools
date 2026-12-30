@@ -4,7 +4,7 @@ use wire_weaver::prelude::{SerializeShrinkWrap, SerializeShrinkWrapOwned};
 use wire_weaver::shrink_wrap::{RefBox, RefVec};
 use wire_weaver::ww_version::{ApiHash, ApiHashPair};
 use ww_client_server::extended::ExtendedKind;
-use ww_client_server::mount::ApiTag;
+use ww_client_server::mount::{ApiTag, LoadCount};
 use ww_client_server::observe::ObserveRequest;
 use ww_tap::{Framer, Medium};
 use ww_tape::{BlockKind, BodyCodec, FileBlocks};
@@ -367,15 +367,39 @@ fn sessions_both_ways_on_one_link() {
     assert_eq!(read, want);
 }
 
-/// A request into a mount slot names the API it was built for around what it does (SRV-129): it is titled by what it
-/// does, so its reply is explained as that.
-#[test]
-fn a_request_into_a_slot_is_what_it_does_there() {
+/// `op` as a request.
+fn extended(op: &ExtendedKind<'_>) -> Vec<u8> {
+    let kind = RequestKind::Extended {
+        op: RefBox::new(op),
+    };
+    request_of(5, kind)
+}
+
+fn slot_api() -> ApiTag {
     let hash = ApiHashPair {
         no_docs: ApiHash::new(&[9, 8, 7, 6]),
         with_docs: ApiHash::new(&[]),
     };
-    let api = ApiTag::of(&hash).unwrap();
+    ApiTag::of(&hash).unwrap()
+}
+
+/// The titles of the request `sent`, with explanations and without.
+fn titles_of(sent: &[u8]) -> [String; 2] {
+    [true, false].map(|explain| {
+        let config = DecoderConfig {
+            explain,
+            ..DecoderConfig::default()
+        };
+        let messages = [(Dir::Tx, Kind::Data0, sent.to_vec())];
+        let (_, api) = read_titles(config, Some(2), &messages).remove(0);
+        api.unwrap().0
+    })
+}
+
+/// A request into a mount slot names the API it was built for around what it does (SRV-129): it is titled by what it
+/// does, so its reply is explained as that.
+#[test]
+fn a_request_into_a_slot_is_what_it_does_there() {
     let cfg = ObserveRequest {
         entries: RefVec::Slice { slice: &[] },
         patch: false,
@@ -384,31 +408,37 @@ fn a_request_into_a_slot_is_what_it_does_there() {
     let observe = RequestKind::Observe {
         cfg: RefBox::new(&cfg),
     };
-    let op = ExtendedKind::InMount {
-        api,
+    let sent = extended(&ExtendedKind::InMount {
+        api: slot_api(),
         kind: RefBox::new(&observe),
-    };
-    let sent = request_of(
-        5,
-        RequestKind::Extended {
-            op: RefBox::new(&op),
-        },
-    );
+    });
 
     let kind = Request::from_ww_bytes(&sent).unwrap().kind;
     assert!(matches!(kind_inside(&kind), RequestKind::Observe { .. }));
+    for title in titles_of(&sent) {
+        assert!(title.starts_with("Request Observe"), "{title}");
+    }
+}
 
-    for explain in [true, false] {
-        let config = DecoderConfig {
-            explain,
-            ..DecoderConfig::default()
-        };
-        let messages = [(Dir::Tx, Kind::Data0, sent.clone())];
-        let titles = read_titles(config, Some(2), &messages);
-        let title = titles[0].1.as_ref().unwrap();
-        assert!(
-            title.0.starts_with("Request Observe"),
-            "{title:?}, explain {explain}"
-        );
+/// A commit into a slot also names the load its values were staged in, one wrapper further in (SRV-129).
+#[test]
+fn a_commit_for_a_load_of_a_slot_is_a_commit() {
+    let commit = RequestKind::Commit;
+    let in_load = ExtendedKind::InLoad {
+        load: LoadCount(3),
+        kind: RefBox::new(&commit),
+    };
+    let for_a_load = RequestKind::Extended {
+        op: RefBox::new(&in_load),
+    };
+    let sent = extended(&ExtendedKind::InMount {
+        api: slot_api(),
+        kind: RefBox::new(&for_a_load),
+    });
+
+    let kind = Request::from_ww_bytes(&sent).unwrap().kind;
+    assert!(matches!(kind_inside(&kind), RequestKind::Commit));
+    for title in titles_of(&sent) {
+        assert!(title.starts_with("Request Commit"), "{title}");
     }
 }
