@@ -9,6 +9,7 @@
 
 ### Features
 
+- A request into a mount slot is titled by what it does there, and its reply is explained as that (SRV-129).
 - `MessageInfo::sender`: the host or the device; answers on Data0 of older captures still read (EVO-113).
 - `with_local_cache` looks up bundles through the resolver (`wire_weaver_client::load_by_hash`), embedded sets included.
 - `define_link_tracks` defines a `#[track(state)]` stream as a state track; `TapLayouts::is_state` (API-74).

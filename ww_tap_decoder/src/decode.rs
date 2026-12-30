@@ -23,7 +23,7 @@ use std::sync::Arc;
 use wire_weaver::shrink_wrap::{
     BufReader, DeserializeShrinkWrap, DeserializeShrinkWrapOwned, UVlq32Backfill,
 };
-use ww_client_server::{Event, PathKind, Request};
+use ww_client_server::{Event, PathKind, Request, RequestKind};
 use ww_link::{DeviceInfoOwned, Hello, Kind, Role};
 use ww_self::ApiBundleOwned;
 use ww_tap::{Dir, FrameOwned, LinkEventOwned, MessageOwned, SessionOwned, Side, ids};
@@ -871,6 +871,7 @@ impl Decoder {
                 // the seq alone pairs a reply, also when the rest doesn't read as a request
                 let seq = BufReader::new(bytes).read::<UVlq32Backfill>().ok()?.0;
                 let r = Request::from_ww_bytes(bytes).ok();
+                let kind = r.as_ref().map(|r| kind_inside(&r.kind));
                 let chain: Option<Vec<u32>> = match r.as_ref().map(|r| &r.path_kind) {
                     Some(PathKind::Absolute { path }) => {
                         path.iter().map(|p| p.ok().map(|p| p.get().0)).collect()
@@ -879,11 +880,11 @@ impl Decoder {
                 };
                 let envelope = (explain && r.is_some())
                     .then(|| Arc::new(explain_request(bytes, root.as_ref(), self.resolver)));
-                let title = match (&envelope, &r) {
+                let title = match (&envelope, &kind) {
                     (Some(e), _) => e.title.clone(),
-                    (None, Some(r)) => format!(
+                    (None, Some(kind)) => format!(
                         "Request {} {}",
-                        request_variant(&r.kind),
+                        request_variant(kind),
                         chain.as_deref().map(ids_str).unwrap_or_default()
                     ),
                     (None, None) => "Request (not a ww_client_server request)".to_string(),
@@ -897,10 +898,7 @@ impl Decoder {
                     .count += 1;
                 if seq != 0 {
                     let l = self.links.get_mut(&link).expect("known");
-                    let observe = matches!(
-                        r.as_ref().map(|r| &r.kind),
-                        Some(ww_client_server::RequestKind::Observe { .. })
-                    );
+                    let observe = matches!(kind, Some(RequestKind::Observe { .. }));
                     l.requests.insert(
                         (request_dir, seq),
                         RequestSent {
@@ -991,6 +989,12 @@ pub fn session_wire_version(session: &SessionOwned) -> Option<ww_version::WireVe
     DeviceInfoOwned::from_ww_bytes_owned(&session.device_info)
         .ok()
         .and_then(|d| d.user_api_wire)
+}
+
+/// What a request does in the mount slot it goes into (SRV-129), the kind itself for any other request and for a
+/// wrapper that doesn't decode.
+fn kind_inside<'i>(kind: &RequestKind<'i>) -> RequestKind<'i> {
+    kind.innermost().unwrap_or_else(|_| kind.clone())
 }
 
 /// `ww_link` kind name.

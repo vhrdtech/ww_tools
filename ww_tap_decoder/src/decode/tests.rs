@@ -1,7 +1,11 @@
 use std::time::Duration;
 
 use wire_weaver::prelude::{SerializeShrinkWrap, SerializeShrinkWrapOwned};
-use wire_weaver::shrink_wrap::RefVec;
+use wire_weaver::shrink_wrap::{RefBox, RefVec};
+use wire_weaver::ww_version::{ApiHash, ApiHashPair};
+use ww_client_server::extended::ExtendedKind;
+use ww_client_server::mount::ApiTag;
+use ww_client_server::observe::ObserveRequest;
 use ww_tap::{Framer, Medium};
 use ww_tape::{BlockKind, BodyCodec, FileBlocks};
 
@@ -212,7 +216,7 @@ fn a_reader_picks_a_device_by_its_serial() {
     assert_eq!(of_b, ["on B"]);
 }
 
-/// The first word of a message's API title and the number of the request it answers.
+/// A message's API title, or its first word, and the number of the request it answers.
 type ApiReading = Option<(String, Option<u64>)>;
 
 /// Feeds `messages` (direction, kind, bytes) to a host's tap after a hello of link generation `generation`, and gives
@@ -221,7 +225,20 @@ fn read_messages(
     generation: Option<u8>,
     messages: &[(Dir, Kind, Vec<u8>)],
 ) -> Vec<(Option<Role>, ApiReading)> {
-    let mut d = Decoder::default().with_resolver(crate::test_resolver());
+    let first_word = |title: String| title.split(' ').next().unwrap().to_owned();
+    read_titles(DecoderConfig::default(), generation, messages)
+        .into_iter()
+        .map(|(sender, api)| (sender, api.map(|(title, no)| (first_word(title), no))))
+        .collect()
+}
+
+/// [read_messages] by a decoder of these settings, with the whole titles.
+fn read_titles(
+    config: DecoderConfig,
+    generation: Option<u8>,
+    messages: &[(Dir, Kind, Vec<u8>)],
+) -> Vec<(Option<Role>, ApiReading)> {
+    let mut d = Decoder::new(config).with_resolver(crate::test_resolver());
     let session = host_session(Medium::Can, Framer::None, 64, "dev");
     d.record(0, ids::SESSION, 0, &bytes(&session));
     let hello = generation.map(|link| {
@@ -250,10 +267,7 @@ fn read_messages(
         if let What::Message(m) = x.what
             && m.kind != Kind::Hello as u8
         {
-            let api = m.api.map(|a| {
-                let what = a.title.split(' ').next().unwrap().to_owned();
-                (what, a.reply_to.map(|(no, _)| no))
-            });
+            let api = m.api.map(|a| (a.title, a.reply_to.map(|(no, _)| no)));
             read.push((m.sender, api));
         }
     }
@@ -261,6 +275,10 @@ fn read_messages(
 }
 
 fn request(seq: u32) -> Vec<u8> {
+    request_of(seq, RequestKind::Read)
+}
+
+fn request_of(seq: u32, kind: RequestKind<'_>) -> Vec<u8> {
     bytes(&Request {
         seq: UVlq32Backfill(seq),
         path_kind: PathKind::Absolute {
@@ -268,7 +286,7 @@ fn request(seq: u32) -> Vec<u8> {
         },
         priority: wire_weaver::Priority::NORMAL.to_wire(),
         context: Default::default(),
-        kind: ww_client_server::RequestKind::Read,
+        kind,
     })
 }
 
@@ -347,4 +365,50 @@ fn sessions_both_ways_on_one_link() {
         (None, None),
     ];
     assert_eq!(read, want);
+}
+
+/// A request into a mount slot names the API it was built for around what it does (SRV-129): it is titled by what it
+/// does, so its reply is explained as that.
+#[test]
+fn a_request_into_a_slot_is_what_it_does_there() {
+    let hash = ApiHashPair {
+        no_docs: ApiHash::new(&[9, 8, 7, 6]),
+        with_docs: ApiHash::new(&[]),
+    };
+    let api = ApiTag::of(&hash).unwrap();
+    let cfg = ObserveRequest {
+        entries: RefVec::Slice { slice: &[] },
+        patch: false,
+        budget: None,
+    };
+    let observe = RequestKind::Observe {
+        cfg: RefBox::new(&cfg),
+    };
+    let op = ExtendedKind::InMount {
+        api,
+        kind: RefBox::new(&observe),
+    };
+    let sent = request_of(
+        5,
+        RequestKind::Extended {
+            op: RefBox::new(&op),
+        },
+    );
+
+    let kind = Request::from_ww_bytes(&sent).unwrap().kind;
+    assert!(matches!(kind_inside(&kind), RequestKind::Observe { .. }));
+
+    for explain in [true, false] {
+        let config = DecoderConfig {
+            explain,
+            ..DecoderConfig::default()
+        };
+        let messages = [(Dir::Tx, Kind::Data0, sent.clone())];
+        let titles = read_titles(config, Some(2), &messages);
+        let title = titles[0].1.as_ref().unwrap();
+        assert!(
+            title.0.starts_with("Request Observe"),
+            "{title:?}, explain {explain}"
+        );
+    }
 }
