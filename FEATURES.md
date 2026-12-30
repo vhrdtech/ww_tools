@@ -36,7 +36,9 @@ support, what is being worked on and what is planned, for humans and AI agents a
   its help, `ww logring` on an image, `ww dfu flash` help and completion with no plugin on PATH, the embedded
   snapshots, pytest with WireWeaver's fixtures from the locked checkout, the release wheel imported from a fresh venv.
   Levels that programs arm (wire_weaver SRV-122) run through the built `ww` and wheel on a simulated bench: `ww arm`,
-  `ww hub armed` and `disarm`, and the hub's end of a lost program (`ww/tests/it/arming.rs`, `test_arming.py`).
+  `ww hub armed` and `disarm`, and the hub's end of a lost program (`ww/tests/it/arming.rs`, `test_arming.py`). Both
+  use a module in a mount slot that counts its loads, also after a reload (wire_weaver SRV-129: `ww/tests/it/slot.rs`,
+  `test_arming.py`).
 
 - ✅ **TOOL-41 `ww` tracks current wire_weaver** · `v0.5` — `Cargo.lock` takes up wire_weaver (now at `db8f06c`,
   past EVO-82), `ww_stdlib`, `ww_tape` and `shrink_wrap`, and logring's own lock to pick up its matching

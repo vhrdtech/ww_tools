@@ -26,9 +26,11 @@ ww_hub.workspace = true
 ww_snapshots.workspace = true
 ww_std_cli.workspace = true
 
-# tests/it/arming: a simulated bench whose levels programs arm, and a program on it through the hub
+# tests/it/arming: a simulated bench whose levels programs arm, and a program on it through the hub; tests/it/slot: a
+# simulated TV whose slot takes modules
 [dev-dependencies]
 bench_api.workspace = true
+mount_module.workspace = true
 tests_common = { workspace = true, features = ["local_socket", "ws"] }
 tokio = { workspace = true, features = ["process"] }
 toml.workspace = true

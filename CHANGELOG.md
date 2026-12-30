@@ -15,6 +15,7 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 - `ww call 'setpoint = "25 °C"'` writes a temperature or a timestamp as `ww` prints it (CLT-134).
 - In Python `with level.arm(who)` arms a level, and `ArmingLost` tells of its loss (SRV-122).
 - Python uses an API mounted in a slot: `dev.hub.lamp.toggle()`; `SlotEmpty` is raised without one (TOOL-49).
+- When a slot's module was replaced, `ww` says so in one line and Python raises `SlotChanged` (SRV-129).
 - Programs built for different modules of a mount slot are kept apart by the hub and refused after a change (SRV-129).
 
 ### Changed

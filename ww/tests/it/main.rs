@@ -7,3 +7,4 @@ mod hub;
 mod lock;
 mod plugin_probe;
 mod rtt;
+mod slot;
