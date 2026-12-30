@@ -42,6 +42,7 @@ fn help_lists_every_command_in_order() {
         "explain",
         "observe",
         "lifecycle",
+        "arm",
         "hold",
         "stream",
         "sync",

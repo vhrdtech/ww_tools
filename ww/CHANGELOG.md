@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Features
+
+- `ww arm`, `ww hub armed`, `ww hub disarm`, and `ww lifecycle` on armed levels, from wire_weaver 610ab1bedf (SRV-122).
+- `ww hub serve` disarms a level as lost when the connection of its program closes (SRV-122).
+- `ww api trait` prints the API of a device as a crate (SRV-128).
+- `ww call` takes a temperature or a timestamp as text: `setpoint = "25 °C"` (CLT-134).
+
 ### Changed
 
 - A common error with a typed detail prints the detail's doc line (`In use by the LEDs`), from wire_weaver 8b68a56 (STD-138, CLT-93).

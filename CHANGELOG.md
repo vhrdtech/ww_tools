@@ -6,6 +6,21 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Added
+
+- `ww arm LEVEL -- PROGRAM` runs a program with a level armed; the level goes safe when the program dies (SRV-122).
+- `ww hub armed` lists the armed levels; `ww hub disarm` stops the program on one after a yes (SRV-122).
+- `ww lifecycle show` and `ww lifecycle test` work on levels that programs arm (SRV-122).
+- `ww api trait` prints the API of a connected device or a saved bundle as a crate (SRV-128).
+- `ww call 'setpoint = "25 °C"'` writes a temperature or a timestamp as `ww` prints it (CLT-134).
+- In Python `with level.arm(who)` arms a level, and `ArmingLost` tells of its loss (SRV-122).
+- Python uses an API mounted in a slot: `dev.hub.lamp.toggle()`; `SlotEmpty` is raised without one (TOOL-49).
+
+### Changed
+
+- **Breaking:** Take wire_weaver 610ab1bedf and ww_stdlib cfb4f87e: rebuild tools that link these crates.
+- The hub tells the device when a program that armed a level is lost; the level goes safe then (SRV-122).
+
 ## [0.20.0] - 2026-12-29
 
 ### Added

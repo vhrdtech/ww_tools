@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Features
+
+- `level.arm(who)`, `Armed` and `ArmingLost`: a program arms a level, also through the hub (SRV-122).
+- Resources of an API mounted in a slot are attributes; `SlotEmpty` is raised for an empty slot (TOOL-49).
+
 ### Changed
 
 - `RemoteError.common` holds a typed detail as a value of the device's detail type, and the message prints its doc line (CLT-93); `tests/test_detail.py` runs it against wire_weaver's `common_detail` device.
