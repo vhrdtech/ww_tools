@@ -4,7 +4,7 @@
 
 ### Features
 
-- `ww arm`, `ww hub armed`, `ww hub disarm`, and `ww lifecycle` on armed levels, from wire_weaver dec93f0aab (SRV-122).
+- `ww arm`, `ww hub armed`, `ww hub disarm`, and `ww lifecycle` on armed levels, from wire_weaver 0.29.0 (SRV-122).
 - `ww hub serve` disarms a level as lost when the connection of its program closes (SRV-122).
 - `ww api trait` prints the API of a device as a crate (SRV-128).
 - `ww call` uses the module in a mount slot, and says in one line when it was replaced meanwhile (SRV-129).
