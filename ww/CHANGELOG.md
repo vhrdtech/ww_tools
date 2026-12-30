@@ -4,7 +4,7 @@
 
 ### Features
 
-- `ww arm`, `ww hub armed`, `ww hub disarm`, and `ww lifecycle` on armed levels, from wire_weaver 1b85ace2d8 (SRV-122).
+- `ww arm`, `ww hub armed`, `ww hub disarm`, and `ww lifecycle` on armed levels, from wire_weaver dec93f0aab (SRV-122).
 - `ww hub serve` disarms a level as lost when the connection of its program closes (SRV-122).
 - `ww api trait` prints the API of a device as a crate (SRV-128).
 - `ww call` takes a temperature or a timestamp as text: `setpoint = "25 °C"` (CLT-134).

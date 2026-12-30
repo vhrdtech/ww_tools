@@ -19,7 +19,7 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ### Changed
 
-- **Breaking:** Take wire_weaver 1b85ace2d8 and ww_stdlib cfb4f87e: rebuild tools that link these crates.
+- **Breaking:** Take wire_weaver dec93f0aab and ww_stdlib cfb4f87e: rebuild tools that link these crates.
 - The hub tells the device when a program that armed a level is lost; the level goes safe then (SRV-122).
 
 ### Fixed
