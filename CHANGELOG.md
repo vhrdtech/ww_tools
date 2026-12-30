@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-31
+
 ### Added
 
 - `ww arm LEVEL -- PROGRAM` runs a program with a level armed; the level goes safe when the program dies (SRV-122).
