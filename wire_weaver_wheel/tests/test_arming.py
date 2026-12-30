@@ -138,9 +138,44 @@ def test_a_program_hears_that_a_person_stopped_it(bench, hub):
             armed.ping()
 
 
+def load_of(slot):
+    """The count of the slot's loads: a slot that has one refuses a request that names no API with `MountChanged`."""
+    load = slot.presence.read()["Up"]["load"]
+    assert load is not None, "the slot counts its loads"
+    return load
+
+
+def use_the_slot(dev, tv):
+    with pytest.raises(ww.SlotEmpty):
+        dev.hub.lamp
+    tv.tell("load hub")
+    first = load_of(dev.hub)
+    lamp = dev.hub.lamp
+    assert dev.hub.add(2, b=3) == 5
+    assert lamp.toggle() is True
+    assert lamp.on.read() is True
+    with dev.hub.ticks as ticks:
+        tv.tell("tick 7")
+        assert ticks.recv(timeout=HANG) == b"\x07"
+    # the same API in a later load: a lamp of its own, off again, and what the script holds works on
+    tv.tell("load hub")
+    assert load_of(dev.hub) != first
+    assert lamp.on.read() is False
+    # another API while a call is on its way: nothing runs, and what the script holds is refused from then on
+    tv.tell("overtake settings")
+    for _ in range(2):
+        with pytest.raises(ww.SlotChanged) as e:
+            lamp.toggle()
+        assert isinstance(e.value, ww.WireWeaverError)
+    dev.hub.duty.write(ww.Quantity("42 %"))
+    assert dev.hub.duty.read() == ww.Quantity("42 %")
+
+
 def test_an_api_in_a_slot(tv):
     with ww.connect(local_socket=tv.socket, timeout=HANG) as dev:
-        with pytest.raises(ww.SlotEmpty):
-            dev.hub.lamp
-        tv.tell("load hub")
-        assert dev.hub.lamp.toggle() is True
+        use_the_slot(dev, tv)
+
+
+def test_an_api_in_a_slot_through_the_hub(tv, hub):
+    with ww.connect(hub_device=f"ipc:{tv.socket}", timeout=HANG) as dev:
+        use_the_slot(dev, tv)

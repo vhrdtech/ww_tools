@@ -6,6 +6,7 @@
 
 - `level.arm(who)`, `Armed` and `ArmingLost`: a program arms a level, also through the hub (SRV-122).
 - Resources of an API mounted in a slot are attributes; `SlotEmpty` is raised for an empty slot (TOOL-49).
+- `SlotChanged` is raised when the slot of a resource holds another API now; nothing ran (SRV-129).
 
 ### Fixes
 
