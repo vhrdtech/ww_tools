@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Output, Stdio};
 use std::time::{Duration, Instant};
 
-fn ww(dir: &Path, args: &[&str]) -> Output {
+pub(crate) fn ww(dir: &Path, args: &[&str]) -> Output {
     Command::new(env!("CARGO_BIN_EXE_ww"))
         .args(args)
         .env("WW_RUNTIME_DIR", dir)
@@ -13,11 +13,11 @@ fn ww(dir: &Path, args: &[&str]) -> Output {
         .expect("run ww")
 }
 
-fn stdout(o: &Output) -> String {
+pub(crate) fn stdout(o: &Output) -> String {
     String::from_utf8_lossy(&o.stdout).into_owned()
 }
 
-fn serve(dir: &Path) -> Child {
+pub(crate) fn serve(dir: &Path) -> Child {
     let child = Command::new(env!("CARGO_BIN_EXE_ww"))
         .args(["hub", "serve", "--idle-exit", "60"])
         .env("WW_RUNTIME_DIR", dir)
@@ -33,7 +33,7 @@ fn serve(dir: &Path) -> Child {
     child
 }
 
-fn temp_dir(name: &str) -> PathBuf {
+pub(crate) fn temp_dir(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("ww-cli-hub-{}-{name}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();

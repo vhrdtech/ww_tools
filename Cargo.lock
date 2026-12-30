@@ -199,6 +199,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
+name = "bench_api"
+version = "0.1.0"
+dependencies = [
+ "ww_api",
+ "ww_arming",
+ "ww_si",
+]
+
+[[package]]
 name = "bimap"
 version = "0.6.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3993,11 +4002,14 @@ name = "tests_common"
 version = "0.1.0"
 source = "git+https://github.com/vhrdtech/wire_weaver#610ab1bedf6a88502c0e6ed64573aceeca57f2f1"
 dependencies = [
+ "futures-util",
  "tokio",
+ "tokio-util",
  "wire_weaver",
  "wire_weaver_client",
  "ww_client_server",
  "ww_device",
+ "ww_local_socket",
 ]
 
 [[package]]
@@ -5056,14 +5068,24 @@ name = "ww"
 version = "0.20.0"
 dependencies = [
  "anyhow",
+ "bench_api",
  "chunky_ww_cli",
  "logring_ww_cli",
+ "tests_common",
+ "tokio",
  "toml",
+ "wire_weaver",
  "wire_weaver_cli",
+ "wire_weaver_client",
  "ww_api",
+ "ww_arming",
+ "ww_client_server",
+ "ww_device",
  "ww_hub",
+ "ww_si",
  "ww_snapshots",
  "ww_std_cli",
+ "ww_stream",
 ]
 
 [[package]]

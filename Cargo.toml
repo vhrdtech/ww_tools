@@ -3,6 +3,7 @@
 [workspace]
 resolver = "3"
 members = [
+  "tests/bench_api",
   "tests/tap_api",
   "tests/tape_identity",
   "wire_weaver_wheel",
@@ -54,6 +55,7 @@ wire_weaver_client = { version = "0.28.0", git = "https://github.com/vhrdtech/wi
 wire_weaver_core = { version = "0.28.0", git = "https://github.com/vhrdtech/wire_weaver" }
 wire_weaver_py = { version = "0.28.0", git = "https://github.com/vhrdtech/wire_weaver" }
 ww_api = { version = "0.28.0", git = "https://github.com/vhrdtech/wire_weaver", default-features = false }
+ww_arming = { version = "0.1.0", git = "https://github.com/vhrdtech/wire_weaver", default-features = false }
 ww_client_server = { version = "0.2.0", git = "https://github.com/vhrdtech/wire_weaver" }
 ww_device = { version = "0.28.0", git = "https://github.com/vhrdtech/wire_weaver" }
 ww_framer = { version = "0.28.0", git = "https://github.com/vhrdtech/wire_weaver" }
@@ -73,6 +75,7 @@ ww_tape = { git = "https://github.com/vhrdtech/ww_tape", default-features = fals
 ww_version = { version = "0.2.0", git = "https://github.com/vhrdtech/ww_base", default-features = false }
 
 # the crates of this repository
+bench_api = { version = "0.1.0", path = "./tests/bench_api" }
 tap_api = { version = "0.1.0", path = "./tests/tap_api" }
 ww_tap_decoder = { version = "0.1.0", path = "./ww_tap_decoder" }
 ww_tape_bundle = { version = "0.1.0", path = "./ww_tape_bundle" }
