@@ -15,10 +15,11 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 - `ww call 'setpoint = "25 °C"'` writes a temperature or a timestamp as `ww` prints it (CLT-134).
 - In Python `with level.arm(who)` arms a level, and `ArmingLost` tells of its loss (SRV-122).
 - Python uses an API mounted in a slot: `dev.hub.lamp.toggle()`; `SlotEmpty` is raised without one (TOOL-49).
+- Programs built for different modules of a mount slot are kept apart by the hub and refused after a change (SRV-129).
 
 ### Changed
 
-- **Breaking:** Take wire_weaver 610ab1bedf and ww_stdlib cfb4f87e: rebuild tools that link these crates.
+- **Breaking:** Take wire_weaver 1b85ace2d8 and ww_stdlib cfb4f87e: rebuild tools that link these crates.
 - The hub tells the device when a program that armed a level is lost; the level goes safe then (SRV-122).
 
 ### Fixed
