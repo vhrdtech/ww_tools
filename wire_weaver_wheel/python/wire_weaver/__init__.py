@@ -18,9 +18,14 @@ is found, is reached as a device like any other through `hub()`.
 """
 
 from ._wire_weaver import (
+    Armed,
+    ArmingLost,
     Array,
     Device,
+    Disconnected,
     HUB_VERSION,
+    Hold,
+    HoldLost,
     Method,
     Node,
     Observer,
@@ -32,6 +37,7 @@ from ._wire_weaver import (
     Requantizer,
     SessionLost,
     Sink,
+    SlotEmpty,
     Stream,
     WireWeaverError,
     __version__,
@@ -43,9 +49,14 @@ from ._wire_weaver import (
 )
 
 __all__ = [
+    "Armed",
+    "ArmingLost",
     "Array",
     "Device",
+    "Disconnected",
     "HUB_VERSION",
+    "Hold",
+    "HoldLost",
     "Method",
     "Node",
     "Observer",
@@ -57,6 +68,7 @@ __all__ = [
     "Requantizer",
     "SessionLost",
     "Sink",
+    "SlotEmpty",
     "Stream",
     "WireWeaverError",
     "__version__",

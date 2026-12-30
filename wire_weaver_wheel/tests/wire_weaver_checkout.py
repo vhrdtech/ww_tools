@@ -54,8 +54,10 @@ def target_dir(checkout: Path, base: Path = TARGET_DIR) -> Path:
     return own
 
 
-def binary(package: str, name: str) -> Path:
-    """Builds the binary `name` of the wire_weaver test crate `package` and returns its path."""
+def binary(package: str, name: str, kind: str = "bin") -> Path:
+    """Builds the binary `name` of the wire_weaver test crate `package`, or its example for the kind `example`, and
+    returns its path.
+    """
     target = target_dir(root())
     subprocess.run(
         [
@@ -69,12 +71,13 @@ def binary(package: str, name: str) -> Path:
             str(target),
             "-p",
             package,
-            "--bin",
+            f"--{kind}",
             name,
         ],
         cwd=WW_TOOLS,
         check=True,
     )
-    exe = target / "debug" / (name + ".exe" if sys.platform == "win32" else name)
+    folder = target / "debug" / ("examples" if kind == "example" else "")
+    exe = folder / (name + ".exe" if sys.platform == "win32" else name)
     assert exe.exists(), f"{exe} missing after cargo build"
     return exe

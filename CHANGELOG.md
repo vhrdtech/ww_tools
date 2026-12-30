@@ -21,6 +21,10 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 - **Breaking:** Take wire_weaver 610ab1bedf and ww_stdlib cfb4f87e: rebuild tools that link these crates.
 - The hub tells the device when a program that armed a level is lost; the level goes safe then (SRV-122).
 
+### Fixed
+
+- The `wire_weaver` package exports `Hold`, `HoldLost` and `Disconnected`; before, only its inner module had them.
+
 ## [0.20.0] - 2026-12-29
 
 ### Added
