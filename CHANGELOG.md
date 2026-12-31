@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-31
+
 ### Added
 
 - `ww` takes every key that `ww list` shows as a device (TOOL-50).
