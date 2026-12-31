@@ -6,6 +6,12 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `ww hold`, `ww hub holds` and `ww hub end-hold` are gone: use `ww arm`, `ww hub armed`, `ww hub disarm` (SRV-118).
+- **Breaking:** Python has no `Hold`, `hold()` and `HoldLost` any more: use `Armed`, `arm()` and `ArmingLost` (SRV-118).
+- Built on wire_weaver 0.31.0 and ww_stdlib 0.34.0.
+
 ## [0.22.1] - 2026-12-31
 
 ### Changed
