@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-31
+
 ### Changed
 
 - **Breaking:** `ww hold`, `ww hub holds` and `ww hub end-hold` are gone: use `ww arm`, `ww hub armed`, `ww hub disarm` (SRV-118).
