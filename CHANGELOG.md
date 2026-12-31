@@ -6,6 +6,16 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Changed
+
+- Built on wire_weaver 0.30.1 and ww_stdlib 0.33.0.
+
+### Fixed
+
+- A board can be used over USB while the hub has its CAN bus open, also during `ww dfu` (CBUS-22).
+- `ww hub` commands print no log lines before their answer; `-v` shows them.
+- A Python client keeps its streams when the link goes again right after a reconnect (CLT-23).
+
 ## [0.22.0] - 2026-12-31
 
 ### Added
