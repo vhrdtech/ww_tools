@@ -6,6 +6,25 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Added
+
+- `ww` takes every key that `ww list` shows as a device (TOOL-50).
+- `ww hub replace` hands the devices over to a newer hub; other commands only warn of an older one (SRV-30).
+- `ww observe` and Python name the properties a device refuses to observe, instead of waiting forever (EVO-118).
+- A CAN bus's status, load and transceiver faults can be observed (STD-152).
+- `ww api scaffold --not-observed` prints a server that leaves observable properties out (SRV-132).
+
+### Changed
+
+- `ww api check` counts a property that gains `+observe` as a compatible addition (EVO-118).
+- Built on wire_weaver 0.30.0 and ww_stdlib 0.32.0.
+
+### Fixed
+
+- With `WW_HUB=off`, `ww dfu` and the rework commands leave the hub alone (SRV-32).
+- A first connect no longer searches all of Cargo's folders for the device's API (INT-22).
+- A local socket or a hub that never answers ends the connect in time (CLT-30).
+
 ## [0.21.0] - 2026-12-31
 
 ### Added
