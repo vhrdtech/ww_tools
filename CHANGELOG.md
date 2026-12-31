@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.25.0] - 2027-01-01
+
 ### Changed
 
 - `ww` writes its log lines to stderr, not into the answer on stdout (SRV-13).
