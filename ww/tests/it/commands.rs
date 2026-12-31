@@ -43,7 +43,6 @@ fn help_lists_every_command_in_order() {
         "observe",
         "lifecycle",
         "arm",
-        "hold",
         "stream",
         "sync",
         "dfu",
