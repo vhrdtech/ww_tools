@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-31
+
 ### Added
 
 - `ww list --can` and `ww bus watch` tell of other hosts on a CAN bus and of shared node ids (CBUS-27).
