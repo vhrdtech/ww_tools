@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-31
+
 ### Changed
 
 - Built on wire_weaver 0.30.1 and ww_stdlib 0.33.0.
