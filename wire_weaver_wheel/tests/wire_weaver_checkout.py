@@ -33,7 +33,9 @@ def root() -> Path:
     )
     for package in json.loads(out.stdout)["packages"]:
         if package["name"] == "wire_weaver" and (package.get("source") or "").startswith("git+"):
-            top = Path(package["manifest_path"]).parents[1]
+            # how deep a crate sits is the checkout's own business: the lock is at its top
+            above = Path(package["manifest_path"]).parents
+            top = next(folder for folder in above if (folder / "Cargo.lock").is_file())
             fetch = ["cargo", "fetch", "-q", "--locked", "--manifest-path", str(top / "Cargo.toml")]
             subprocess.run(fetch, cwd=WW_TOOLS, check=True)
             return top
