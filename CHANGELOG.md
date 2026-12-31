@@ -6,6 +6,16 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Added
+
+- `ww list --can` and `ww bus watch` tell of other hosts on a CAN bus and of shared node ids (CBUS-27).
+- `ww bus assign` tells why a board refuses, for example that it is locked (CBUS-27).
+- `ww api scaffold --lock` prints a server with the lock of the device (CBUS-26).
+
+### Changed
+
+- Built on wire_weaver 0.33.0, ww_stdlib 0.36.0 and exact_units 0.3.4.
+
 ## [0.23.0] - 2026-12-31
 
 ### Changed
