@@ -6,6 +6,16 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Changed
+
+- `ww` writes its log lines to stderr, not into the answer on stdout (SRV-13).
+
+### Fixed
+
+- `ww hub` commands no longer fail on a busy PC when `ww` itself starts slowly (SRV-13).
+- `ww` and Python find a renamed resource by its oldest name (CLT-137).
+- `ww api check` no longer takes a transparent generic of a third crate for a wire break (EVO-67).
+
 ## [0.24.0] - 2026-12-31
 
 ### Added
