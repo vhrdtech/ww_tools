@@ -12,6 +12,7 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ### Fixed
 
+- A request lost between the hub and a CAN node holds others back for 2 s, not 10 minutes (TR-37).
 - `ww chunky flash` goes on by itself when a device with two slots resets during the download (NET-2).
 
 ## [0.26.0] - 2027-01-01
