@@ -46,6 +46,7 @@ lint:
     cargo sort -w -g --check
     taplo fmt --check
     typos
+    cargo deny check advisories sources
     cargo clippy --workspace --all-targets --all-features -- -D warnings
     RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features
     cargo machete

@@ -47,7 +47,7 @@ the matching item in the same change (conventions at its top).
 ```sh
 just test --changed   # Rust tests of changed crates and their dependents, then the Python tests
 just test             # everything: nextest, doctests, pytest, just check
-just lint             # fmt, cargo sort -w -g, taplo, typos, clippy and rustdoc -D warnings, cargo machete
+just lint             # fmt, cargo sort -w -g, taplo, typos, cargo deny, clippy and rustdoc -D warnings, cargo machete
 just check            # the release wheel, imported from a fresh venv
 just test-py          # the Python tests (uv builds the module into wire_weaver_wheel/.venv)
 just wheel            # the release wheel into target/wheels

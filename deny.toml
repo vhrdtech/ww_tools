@@ -1,0 +1,14 @@
+# cargo-deny policy of the workspace, `cargo deny check advisories sources` in `just lint`.
+
+[graph]
+all-features = true
+
+[advisories]
+# unmaintained crates count only among the workspace's own dependencies
+unmaintained = "workspace"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+[sources.allow-org]
+github = ["romixlab", "vhrdtech"]
