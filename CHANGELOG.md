@@ -6,6 +6,14 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Added
+
+- `ww chunky flash` knows the preset `stm32g0b1ce`: two slots behind a 16 KB bootloader (GEO-2).
+
+### Fixed
+
+- `ww chunky flash` goes on by itself when a device with two slots resets during the download (NET-2).
+
 ## [0.26.0] - 2027-01-01
 
 ### Added

@@ -484,8 +484,8 @@ dependencies = [
 
 [[package]]
 name = "chunky"
-version = "0.13.0"
-source = "git+https://github.com/romixlab/chunky_mcu_updater#75dfed4b393724045d15844f8cebe160462f2f90"
+version = "0.14.0"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#fb93fc6239730ed5b3ebc38a089e65ab9e8d14d6"
 dependencies = [
  "chunky_format",
  "ed25519-dalek",
@@ -495,16 +495,16 @@ dependencies = [
 
 [[package]]
 name = "chunky_format"
-version = "0.13.0"
-source = "git+https://github.com/romixlab/chunky_mcu_updater#75dfed4b393724045d15844f8cebe160462f2f90"
+version = "0.14.0"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#fb93fc6239730ed5b3ebc38a089e65ab9e8d14d6"
 dependencies = [
  "shrink_wrap",
 ]
 
 [[package]]
 name = "chunky_server"
-version = "0.13.0"
-source = "git+https://github.com/romixlab/chunky_mcu_updater#75dfed4b393724045d15844f8cebe160462f2f90"
+version = "0.14.0"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#fb93fc6239730ed5b3ebc38a089e65ab9e8d14d6"
 dependencies = [
  "chunky",
  "chunky_format",
@@ -516,8 +516,8 @@ dependencies = [
 
 [[package]]
 name = "chunky_ww"
-version = "0.13.0"
-source = "git+https://github.com/romixlab/chunky_mcu_updater#75dfed4b393724045d15844f8cebe160462f2f90"
+version = "0.14.0"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#fb93fc6239730ed5b3ebc38a089e65ab9e8d14d6"
 dependencies = [
  "chunky",
  "embedded-storage",
@@ -528,8 +528,8 @@ dependencies = [
 
 [[package]]
 name = "chunky_ww_cli"
-version = "0.13.0"
-source = "git+https://github.com/romixlab/chunky_mcu_updater#75dfed4b393724045d15844f8cebe160462f2f90"
+version = "0.14.0"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#fb93fc6239730ed5b3ebc38a089e65ab9e8d14d6"
 dependencies = [
  "anyhow",
  "chunky_ww_host",
@@ -547,8 +547,8 @@ dependencies = [
 
 [[package]]
 name = "chunky_ww_host"
-version = "0.13.0"
-source = "git+https://github.com/romixlab/chunky_mcu_updater#75dfed4b393724045d15844f8cebe160462f2f90"
+version = "0.14.0"
+source = "git+https://github.com/romixlab/chunky_mcu_updater#fb93fc6239730ed5b3ebc38a089e65ab9e8d14d6"
 dependencies = [
  "chunky",
  "chunky_server",
@@ -1167,7 +1167,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -1485,7 +1485,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -1500,7 +1500,7 @@ dependencies = [
 [[package]]
 name = "exact_units"
 version = "0.3.4"
-source = "git+https://github.com/romixlab/exact_units#b1b94be5cca1e55122fae1b7168eac23d03a5307"
+source = "git+https://github.com/romixlab/exact_units#b20bca5c24e1ac5fe98717db73a46d76cc617c4a"
 dependencies = [
  "exact_units_macros",
  "libm",
@@ -1511,7 +1511,7 @@ dependencies = [
 [[package]]
 name = "exact_units_macros"
 version = "0.1.0"
-source = "git+https://github.com/romixlab/exact_units#b1b94be5cca1e55122fae1b7168eac23d03a5307"
+source = "git+https://github.com/romixlab/exact_units#b20bca5c24e1ac5fe98717db73a46d76cc617c4a"
 
 [[package]]
 name = "exfat_lite"
@@ -1992,7 +1992,7 @@ version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "82cb6a9f675da968c63b6208c641b9dca58fc0133ae53375736b1767b0cab8bd"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -2560,7 +2560,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -3476,7 +3476,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -3709,7 +3709,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 [[package]]
 name = "shrink_wrap"
 version = "0.2.0"
-source = "git+https://github.com/romixlab/shrink_wrap#8c9e7c31f875b88a1a2054a9c52a9a67cb760215"
+source = "git+https://github.com/romixlab/shrink_wrap#d9ce54fe101a14c1e717033407df3e8cf9e9afab"
 dependencies = [
  "either",
  "pastey",
@@ -3720,7 +3720,7 @@ dependencies = [
 [[package]]
 name = "shrink_wrap_derive"
 version = "0.2.0"
-source = "git+https://github.com/romixlab/shrink_wrap#8c9e7c31f875b88a1a2054a9c52a9a67cb760215"
+source = "git+https://github.com/romixlab/shrink_wrap#d9ce54fe101a14c1e717033407df3e8cf9e9afab"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -5357,7 +5357,7 @@ dependencies = [
 [[package]]
 name = "ww_crc"
 version = "0.5.0"
-source = "git+https://github.com/vhrdtech/ww_base#818ca9306c84fd36f1ad9f4008e1edf713bef57d"
+source = "git+https://github.com/vhrdtech/ww_base#dcc2aa813833c9be1763bdec0ab395db498b5847"
 dependencies = [
  "crc",
 ]
@@ -5365,7 +5365,7 @@ dependencies = [
 [[package]]
 name = "ww_date_time"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_base#818ca9306c84fd36f1ad9f4008e1edf713bef57d"
+source = "git+https://github.com/vhrdtech/ww_base#dcc2aa813833c9be1763bdec0ab395db498b5847"
 dependencies = [
  "exact_units",
  "shrink_wrap",
@@ -5409,7 +5409,7 @@ dependencies = [
 [[package]]
 name = "ww_error"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_base#818ca9306c84fd36f1ad9f4008e1edf713bef57d"
+source = "git+https://github.com/vhrdtech/ww_base#dcc2aa813833c9be1763bdec0ab395db498b5847"
 dependencies = [
  "shrink_wrap",
  "ww_si",
@@ -5438,7 +5438,7 @@ dependencies = [
 [[package]]
 name = "ww_global"
 version = "0.2.0"
-source = "git+https://github.com/vhrdtech/ww_base#818ca9306c84fd36f1ad9f4008e1edf713bef57d"
+source = "git+https://github.com/vhrdtech/ww_base#dcc2aa813833c9be1763bdec0ab395db498b5847"
 dependencies = [
  "convert_case 0.12.0",
  "serde_json",
@@ -5516,7 +5516,7 @@ dependencies = [
 [[package]]
 name = "ww_keyed"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_base#818ca9306c84fd36f1ad9f4008e1edf713bef57d"
+source = "git+https://github.com/vhrdtech/ww_base#dcc2aa813833c9be1763bdec0ab395db498b5847"
 dependencies = [
  "shrink_wrap",
 ]
@@ -5569,7 +5569,7 @@ dependencies = [
 [[package]]
 name = "ww_numeric"
 version = "0.3.0"
-source = "git+https://github.com/vhrdtech/ww_base#818ca9306c84fd36f1ad9f4008e1edf713bef57d"
+source = "git+https://github.com/vhrdtech/ww_base#dcc2aa813833c9be1763bdec0ab395db498b5847"
 dependencies = [
  "serde",
  "shrink_wrap",
@@ -5733,7 +5733,7 @@ dependencies = [
 [[package]]
 name = "ww_si"
 version = "0.5.0"
-source = "git+https://github.com/vhrdtech/ww_base#818ca9306c84fd36f1ad9f4008e1edf713bef57d"
+source = "git+https://github.com/vhrdtech/ww_base#dcc2aa813833c9be1763bdec0ab395db498b5847"
 dependencies = [
  "exact_units",
  "shrink_wrap",
@@ -5907,7 +5907,7 @@ dependencies = [
 [[package]]
 name = "ww_usb_id"
 version = "0.1.0"
-source = "git+https://github.com/vhrdtech/ww_base#818ca9306c84fd36f1ad9f4008e1edf713bef57d"
+source = "git+https://github.com/vhrdtech/ww_base#dcc2aa813833c9be1763bdec0ab395db498b5847"
 dependencies = [
  "shrink_wrap",
 ]
@@ -5924,7 +5924,7 @@ dependencies = [
 [[package]]
 name = "ww_version"
 version = "0.2.0"
-source = "git+https://github.com/vhrdtech/ww_base#818ca9306c84fd36f1ad9f4008e1edf713bef57d"
+source = "git+https://github.com/vhrdtech/ww_base#dcc2aa813833c9be1763bdec0ab395db498b5847"
 dependencies = [
  "hex",
  "semver",
