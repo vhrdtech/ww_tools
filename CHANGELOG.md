@@ -6,6 +6,19 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Added
+
+- `ww chunky flash` updates a board with one image slot in place, such as `stm32g0b1ce-in-place` (BOOT-6).
+
+### Changed
+
+- `ww chunky flash` over CAN waits for the application to start before it connects (BOOT-6).
+
+### Fixed
+
+- A hub that a program started logs to `hub.log`, at most 1 MiB; the file stayed empty (SRV-13).
+- A program that quits before its claim is granted no longer keeps the device claimed (SRV-34).
+
 ## [0.25.0] - 2027-01-01
 
 ### Changed
