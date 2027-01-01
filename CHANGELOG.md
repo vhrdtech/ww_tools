@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.26.0] - 2027-01-01
+
 ### Added
 
 - `ww chunky flash` updates a board with one image slot in place, such as `stm32g0b1ce-in-place` (BOOT-6).
