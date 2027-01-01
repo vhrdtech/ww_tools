@@ -16,6 +16,7 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ### Fixed
 
+- Takes `serde_json` and `curve25519-dalek` without their known vulnerabilities (RUSTSEC-2026-0620, 0649, 0650, 0659).
 - A hub that a program started logs to `hub.log`, at most 1 MiB; the file stayed empty (SRV-13).
 - A program that quits before its claim is granted no longer keeps the device claimed (SRV-34).
 
