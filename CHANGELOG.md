@@ -6,6 +6,8 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+## [0.27.1] - 2027-01-02
+
 ### Fixed
 
 - `ww chunky flash` goes on after a power cut in an update in place, before the bootloader runs (BOOT-6).
