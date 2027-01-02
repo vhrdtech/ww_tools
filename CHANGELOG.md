@@ -6,6 +6,11 @@ keeps its own detailed changelog (`<crate>/CHANGELOG.md`); this file has one sum
 
 ## [Unreleased]
 
+### Fixed
+
+- `ww chunky flash` goes on after a power cut in an update in place, before the bootloader runs (BOOT-6).
+- JSON and TOML read back a ratio in tenths or thousands as they wrote it, `35e-1` (INT-14).
+
 ## [0.27.0] - 2027-01-01
 
 ### Added
